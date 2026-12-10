@@ -1,0 +1,18 @@
+{
+  "url": "https://feeds.example.com/janedoe.xml",
+  "fetchedAt": "2024-04-01T00:00:00.000Z",
+  "items": [
+    {
+      "title": "Why Small Pull Requests Win",
+      "url": "https://articles.example.com/small-pull-requests",
+      "date": "2024-03-20",
+      "description": "A short case for reviewing less code more often."
+    },
+    {
+      "title": "Notes From a Design System Migration",
+      "url": "https://articles.example.com/design-system-migration",
+      "date": "2023-11-02",
+      "description": "What broke, what held, and what I would do again."
+    }
+  ]
+}

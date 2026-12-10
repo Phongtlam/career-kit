@@ -1,0 +1,9 @@
+{
+  "name": "compact",
+  "font": "Georgia",
+  "sizes": { "name": 20, "label": 10, "heading": 10.5, "body": 9.5 },
+  "marginsIn": { "top": 0.4, "bottom": 0.4, "left": 0.5, "right": 0.5 },
+  "heading": { "caps": false, "rule": true },
+  "spacing": { "afterHeadingPt": 1.5, "betweenRolesPt": 2, "bulletIndentIn": 0.2 },
+  "page": "letter"
+}

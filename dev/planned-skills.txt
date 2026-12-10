@@ -1,0 +1,2 @@
+# Skills that other skills may mention as `career-kit:<name>` before they exist.
+# Remove an entry when its skill ships (dev/frontmatter-check.mjs then requires it to resolve).

@@ -1,0 +1,21 @@
+---
+title: "Small Teams and Big Migrations"
+description: "How a six-person team moved a legacy codebase one route at a time."
+date: "2025-06-03"
+updated: "2025-07-15"
+tags: ["engineering", "migration"]
+---
+
+A rewrite promises a clean slate and usually delivers a long delay. A migration
+that ships one route at a time is slower to start and far safer to finish.
+
+## Pick a seam
+
+Choose a boundary that already exists, such as a URL prefix, and move everything
+behind it. Keep the old and new versions running side by side until the new one
+has proven itself.
+
+## Measure as you go
+
+Track a small set of numbers for each migrated route, such as load time and error
+rate. If a number gets worse, pause and find out why before moving on.

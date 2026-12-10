@@ -1,0 +1,8 @@
+{
+  "name": "product",
+  "title": "Product-minded",
+  "description": "Crisp and dashboard-inspired, built around outcomes. Cool slate neutrals with one indigo accent, an impact-at-a-glance panel derived from your own numbers, and experience told as case studies; light by default with a true dark mode.",
+  "bestFor": ["product management", "product design", "product engineering", "founder", "growth"],
+  "supportedModules": ["timeline", "map", "feedImport", "scheduling"],
+  "preview": "preview.png"
+}

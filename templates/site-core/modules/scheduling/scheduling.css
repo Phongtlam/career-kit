@@ -1,0 +1,28 @@
+/* Structure only. A theme sets --ck-fg, --ck-muted, --ck-accent, --ck-line, --ck-card and --ck-radius on .ck-module. */
+.ck-scheduling-button {
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 0.65rem 1.25rem;
+  color: var(--ck-on-accent, #fff);
+  background: var(--ck-accent, currentColor);
+  border: 2px solid var(--ck-accent, currentColor);
+  border-radius: var(--ck-radius, 4px);
+}
+.ck-scheduling-button:focus-visible {
+  outline: 2px solid var(--ck-fg, currentColor);
+  outline-offset: 3px;
+}
+.ck-scheduling-frame {
+  display: block;
+  width: 100%;
+  min-height: 42rem;
+  border: 1px solid var(--ck-line, currentColor);
+  border-radius: var(--ck-radius, 4px);
+  background: #fff;
+}
+.ck-scheduling-note {
+  margin: 0.75rem 0 0;
+  color: var(--ck-muted, inherit);
+  font-size: 0.875rem;
+}

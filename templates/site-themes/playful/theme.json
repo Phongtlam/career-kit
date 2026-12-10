@@ -1,0 +1,8 @@
+{
+  "name": "playful",
+  "title": "Playful",
+  "description": "Bold, warm and a little cheeky. Oversized greeting, sticker badges, tilted cards that straighten on hover, coral and sunflower on cream; a deep plum dark mode keeps the same accents.",
+  "bestFor": ["creative", "front-end", "design", "early-career", "indie"],
+  "supportedModules": ["timeline", "map", "feedImport", "scheduling"],
+  "preview": "preview.png"
+}

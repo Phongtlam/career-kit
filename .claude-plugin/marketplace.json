@@ -1,0 +1,16 @@
+{
+  "name": "career-kit",
+  "owner": {
+    "name": "career-kit contributors"
+  },
+  "metadata": {
+    "description": "Career tools for Claude Code: resume, portfolio site and cover letter from one profile"
+  },
+  "plugins": [
+    {
+      "name": "career-kit",
+      "source": "./",
+      "description": "ATS-safe resume, portfolio site and cover letter from one career profile"
+    }
+  ]
+}

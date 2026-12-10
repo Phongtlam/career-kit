@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    // Themes import shared helpers from site-core as "@/..." (components/theme-kit); the tests that load theme code need the same alias.
+    "paths": { "@/*": ["../templates/site-core/*"] }
+  },
+  "include": ["src", "test", "*.ts"]
+}

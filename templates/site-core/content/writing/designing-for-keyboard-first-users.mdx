@@ -1,0 +1,23 @@
+---
+title: "Designing for Keyboard-First Users"
+description: "A short checklist for making interactive components usable without a mouse."
+date: "2025-02-10"
+tags: ["accessibility", "frontend"]
+---
+
+Most accessibility bugs I find are keyboard bugs. A component that works with a
+mouse but traps focus, hides its focus ring or skips a control is broken for a
+large group of people.
+
+## Three checks before you ship
+
+1. Tab through the whole page. Focus should move in reading order and never
+   disappear.
+2. Open and close every dialog and menu with the keyboard alone. Escape closes,
+   and focus returns to the control that opened it.
+3. Look for a visible focus style on every interactive element.
+
+## Make it a habit
+
+Run the same pass on every pull request that touches interaction. It takes two
+minutes and catches most regressions before a user does.

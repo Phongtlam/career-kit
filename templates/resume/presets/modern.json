@@ -1,0 +1,9 @@
+{
+  "name": "modern",
+  "font": "Arial",
+  "sizes": { "name": 22, "label": 11, "heading": 11, "body": 10 },
+  "marginsIn": { "top": 0.5, "bottom": 0.5, "left": 0.6, "right": 0.6 },
+  "heading": { "caps": true, "rule": true, "color": "1F3A5F" },
+  "spacing": { "afterHeadingPt": 3, "betweenRolesPt": 4, "bulletIndentIn": 0.25 },
+  "page": "letter"
+}

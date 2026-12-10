@@ -1,0 +1,24 @@
+{
+  "name": "career-kit",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:scripts": "pnpm --filter ./scripts build",
+    "test": "pnpm --filter ./scripts test && pnpm --filter @career-kit/site-core test",
+    "test:site": "pnpm --filter @career-kit/site-core build && pnpm --filter @career-kit/site-core test:e2e",
+    "check": "bash dev/check.sh",
+    "fixtures:resume": "pnpm build:scripts && T=$(mktemp -d) && node scripts/dist/build-resume.mjs fixtures/jane-doe/profile.json --preset classic --date 2000-01-01 --out \"$T\" >/dev/null && cp \"$T/resume-2000-01-01.docx\" fixtures/jane-doe/sample-resume.docx && rm -rf \"$T\"",
+    "fixtures:bad": "node scripts/fixtures/make-bad-resume.mjs",
+    "test:themes": "node dev/test-themes.mjs",
+    "test:invariance": "node dev/test-invariance.mjs",
+    "theme:preview": "node dev/render-theme-preview.mjs",
+    "test:modules": "pnpm build:scripts && node dev/test-modules.mjs",
+    "test:privacy": "pnpm build:scripts && node dev/test-leak-site.mjs",
+    "test:seo": "pnpm build:scripts && node dev/test-seo-audit.mjs"
+  }
+}

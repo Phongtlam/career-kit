@@ -1,0 +1,1602 @@
+{
+ "_description": "Curated skill and tool terms for jd-keywords. Each entry is [canonical, ...aliases]. Names listed in caseSensitive only match with that exact capitalisation (to avoid common words like 'go' or 'lead').",
+ "caseSensitive": [
+  "AI",
+  "AWS",
+  "Analytics",
+  "Astro",
+  "BDD",
+  "Billing",
+  "Bun",
+  "C",
+  "CI",
+  "CRM",
+  "Creativity",
+  "DDD",
+  "Deno",
+  "E2E",
+  "EC2",
+  "ECS",
+  "EKS",
+  "ERP",
+  "Editing",
+  "Express",
+  "GA4",
+  "GCP",
+  "GTM",
+  "Go",
+  "Growth",
+  "IAM",
+  "IaC",
+  "IoT",
+  "JWT",
+  "Java",
+  "KPIs",
+  "LLM",
+  "LLMs",
+  "Lambda",
+  "Leadership",
+  "Lean",
+  "Linear",
+  "Logistics",
+  "ML",
+  "Metabase",
+  "NLP",
+  "Node",
+  "Notion",
+  "OKRs",
+  "OOP",
+  "ORM",
+  "Operations",
+  "Oracle",
+  "Ownership",
+  "PMP",
+  "PR",
+  "PRD",
+  "PWA",
+  "Persona",
+  "Phoenix",
+  "Pricing",
+  "Procurement",
+  "QA",
+  "R",
+  "RAG",
+  "REST",
+  "RPA",
+  "Rails",
+  "Remix",
+  "Ruby",
+  "Rust",
+  "S3",
+  "SAFe",
+  "SEM",
+  "SEO",
+  "SRE",
+  "SSO",
+  "SSR",
+  "Sales",
+  "Security",
+  "Spark",
+  "Swift",
+  "TDD",
+  "TS",
+  "UI",
+  "UX",
+  "Vue",
+  "WASM",
+  "Waterfall",
+  "a11y",
+  "gRPC",
+  "k8s"
+ ],
+ "categories": {
+  "languages": [
+   [
+    "TypeScript",
+    "TS"
+   ],
+   [
+    "JavaScript",
+    "JS",
+    "ECMAScript",
+    "ES6"
+   ],
+   [
+    "Python"
+   ],
+   [
+    "Java"
+   ],
+   [
+    "Kotlin"
+   ],
+   [
+    "Swift"
+   ],
+   [
+    "Objective-C"
+   ],
+   [
+    "Go",
+    "Golang"
+   ],
+   [
+    "Rust"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C++",
+    "CPP"
+   ],
+   [
+    "C#",
+    "CSharp"
+   ],
+   [
+    "Ruby"
+   ],
+   [
+    "PHP"
+   ],
+   [
+    "Scala"
+   ],
+   [
+    "Elixir"
+   ],
+   [
+    "Erlang"
+   ],
+   [
+    "Haskell"
+   ],
+   [
+    "Clojure"
+   ],
+   [
+    "Dart"
+   ],
+   [
+    "R"
+   ],
+   [
+    "MATLAB"
+   ],
+   [
+    "Perl"
+   ],
+   [
+    "Lua"
+   ],
+   [
+    "Bash",
+    "Shell scripting"
+   ],
+   [
+    "PowerShell"
+   ],
+   [
+    "SQL",
+    "T-SQL"
+   ],
+   [
+    "HTML",
+    "HTML5"
+   ],
+   [
+    "CSS",
+    "CSS3"
+   ],
+   [
+    "Sass",
+    "SCSS"
+   ],
+   [
+    "Solidity"
+   ],
+   [
+    "Groovy"
+   ],
+   [
+    "F#"
+   ],
+   [
+    "Julia"
+   ],
+   [
+    "Zig"
+   ],
+   [
+    "COBOL"
+   ],
+   [
+    "Visual Basic",
+    "VB.NET"
+   ],
+   [
+    "Assembly"
+   ]
+  ],
+  "frontend": [
+   [
+    "React",
+    "React.js",
+    "ReactJS"
+   ],
+   [
+    "Next.js",
+    "NextJS"
+   ],
+   [
+    "Vue",
+    "Vue.js",
+    "VueJS"
+   ],
+   [
+    "Nuxt",
+    "Nuxt.js"
+   ],
+   [
+    "Angular",
+    "AngularJS"
+   ],
+   [
+    "Svelte",
+    "SvelteKit"
+   ],
+   [
+    "Remix"
+   ],
+   [
+    "Gatsby"
+   ],
+   [
+    "Astro"
+   ],
+   [
+    "Redux"
+   ],
+   [
+    "MobX"
+   ],
+   [
+    "Zustand"
+   ],
+   [
+    "React Query",
+    "TanStack Query"
+   ],
+   [
+    "Tailwind CSS",
+    "Tailwind"
+   ],
+   [
+    "Bootstrap"
+   ],
+   [
+    "Material UI",
+    "MUI"
+   ],
+   [
+    "Styled Components"
+   ],
+   [
+    "Webpack"
+   ],
+   [
+    "Vite"
+   ],
+   [
+    "Rollup"
+   ],
+   [
+    "Babel"
+   ],
+   [
+    "Storybook"
+   ],
+   [
+    "jQuery"
+   ],
+   [
+    "Web Components"
+   ],
+   [
+    "WebAssembly",
+    "WASM"
+   ],
+   [
+    "Three.js"
+   ],
+   [
+    "D3",
+    "D3.js"
+   ],
+   [
+    "Responsive Design"
+   ],
+   [
+    "Progressive Web Apps",
+    "PWA"
+   ],
+   [
+    "Web Performance",
+    "Core Web Vitals",
+    "Lighthouse",
+    "Performance Optimization",
+    "page performance"
+   ],
+   [
+    "Accessibility",
+    "a11y",
+    "WCAG",
+    "web accessibility",
+    "ARIA"
+   ],
+   [
+    "Design Systems",
+    "design system",
+    "component library"
+   ],
+   [
+    "Micro-frontends",
+    "microfrontends"
+   ],
+   [
+    "SSR",
+    "server-side rendering"
+   ],
+   [
+    "Browser Extensions"
+   ]
+  ],
+  "backend": [
+   [
+    "Node.js",
+    "Node",
+    "NodeJS"
+   ],
+   [
+    "Express",
+    "Express.js"
+   ],
+   [
+    "NestJS"
+   ],
+   [
+    "Fastify"
+   ],
+   [
+    "Deno"
+   ],
+   [
+    "Bun"
+   ],
+   [
+    "Django"
+   ],
+   [
+    "Flask"
+   ],
+   [
+    "FastAPI"
+   ],
+   [
+    "Spring",
+    "Spring Boot"
+   ],
+   [
+    "Ruby on Rails",
+    "Rails"
+   ],
+   [
+    "Laravel"
+   ],
+   [
+    "ASP.NET",
+    ".NET",
+    "dotnet"
+   ],
+   [
+    "Phoenix"
+   ],
+   [
+    "gRPC"
+   ],
+   [
+    "GraphQL",
+    "Apollo"
+   ],
+   [
+    "REST",
+    "RESTful",
+    "REST APIs"
+   ],
+   [
+    "WebSockets"
+   ],
+   [
+    "OpenAPI",
+    "Swagger"
+   ],
+   [
+    "Microservices",
+    "microservice"
+   ],
+   [
+    "Event-Driven Architecture",
+    "event driven"
+   ],
+   [
+    "Message Queues",
+    "RabbitMQ"
+   ],
+   [
+    "Kafka",
+    "Apache Kafka"
+   ],
+   [
+    "Serverless"
+   ],
+   [
+    "API Design"
+   ],
+   [
+    "OAuth",
+    "OAuth2"
+   ],
+   [
+    "JWT"
+   ],
+   [
+    "SSO",
+    "single sign-on"
+   ],
+   [
+    "Authentication"
+   ],
+   [
+    "Backend",
+    "back end",
+    "back-end"
+   ],
+   [
+    "Full-Stack",
+    "full stack",
+    "fullstack"
+   ],
+   [
+    "Front-End",
+    "frontend",
+    "front end"
+   ]
+  ],
+  "mobile": [
+   [
+    "Android"
+   ],
+   [
+    "iOS"
+   ],
+   [
+    "React Native"
+   ],
+   [
+    "Flutter"
+   ],
+   [
+    "SwiftUI"
+   ],
+   [
+    "Jetpack Compose"
+   ],
+   [
+    "Xamarin"
+   ],
+   [
+    "Ionic"
+   ],
+   [
+    "Mobile Development"
+   ]
+  ],
+  "cloud": [
+   [
+    "AWS",
+    "Amazon Web Services"
+   ],
+   [
+    "Azure",
+    "Microsoft Azure"
+   ],
+   [
+    "GCP",
+    "Google Cloud",
+    "Google Cloud Platform"
+   ],
+   [
+    "Kubernetes",
+    "k8s"
+   ],
+   [
+    "Docker",
+    "containers",
+    "containerization"
+   ],
+   [
+    "Terraform"
+   ],
+   [
+    "Ansible"
+   ],
+   [
+    "Pulumi"
+   ],
+   [
+    "CloudFormation"
+   ],
+   [
+    "Helm"
+   ],
+   [
+    "Istio"
+   ],
+   [
+    "Lambda",
+    "AWS Lambda"
+   ],
+   [
+    "S3"
+   ],
+   [
+    "EC2"
+   ],
+   [
+    "ECS"
+   ],
+   [
+    "EKS"
+   ],
+   [
+    "Cloudflare"
+   ],
+   [
+    "Vercel"
+   ],
+   [
+    "Netlify"
+   ],
+   [
+    "Heroku"
+   ],
+   [
+    "Firebase"
+   ],
+   [
+    "Supabase"
+   ],
+   [
+    "Nginx"
+   ],
+   [
+    "Linux"
+   ],
+   [
+    "Unix"
+   ],
+   [
+    "Serverless Framework"
+   ],
+   [
+    "OpenStack"
+   ],
+   [
+    "VMware"
+   ],
+   [
+    "Infrastructure as Code",
+    "IaC"
+   ],
+   [
+    "Cloud Architecture"
+   ],
+   [
+    "Site Reliability",
+    "SRE"
+   ],
+   [
+    "High Availability"
+   ],
+   [
+    "Load Balancing"
+   ]
+  ],
+  "devops": [
+   [
+    "CI/CD",
+    "CI",
+    "continuous integration",
+    "continuous delivery",
+    "continuous deployment",
+    "CI pipelines"
+   ],
+   [
+    "GitHub Actions"
+   ],
+   [
+    "GitLab CI"
+   ],
+   [
+    "Jenkins"
+   ],
+   [
+    "CircleCI"
+   ],
+   [
+    "Travis CI"
+   ],
+   [
+    "ArgoCD"
+   ],
+   [
+    "Git"
+   ],
+   [
+    "GitHub"
+   ],
+   [
+    "GitLab"
+   ],
+   [
+    "Bitbucket"
+   ],
+   [
+    "DevOps"
+   ],
+   [
+    "Observability"
+   ],
+   [
+    "Prometheus"
+   ],
+   [
+    "Grafana"
+   ],
+   [
+    "Datadog"
+   ],
+   [
+    "New Relic"
+   ],
+   [
+    "Sentry"
+   ],
+   [
+    "Splunk"
+   ],
+   [
+    "ELK",
+    "Elasticsearch",
+    "Elastic Stack"
+   ],
+   [
+    "OpenTelemetry"
+   ],
+   [
+    "PagerDuty"
+   ],
+   [
+    "Monitoring"
+   ],
+   [
+    "Incident Response"
+   ],
+   [
+    "Release Management"
+   ],
+   [
+    "Feature Flags",
+    "LaunchDarkly"
+   ]
+  ],
+  "testing": [
+   [
+    "Jest"
+   ],
+   [
+    "Vitest"
+   ],
+   [
+    "Mocha"
+   ],
+   [
+    "Cypress"
+   ],
+   [
+    "Playwright"
+   ],
+   [
+    "Selenium"
+   ],
+   [
+    "Puppeteer"
+   ],
+   [
+    "Testing Library",
+    "React Testing Library"
+   ],
+   [
+    "JUnit"
+   ],
+   [
+    "pytest"
+   ],
+   [
+    "Test-Driven Development",
+    "TDD"
+   ],
+   [
+    "Behavior-Driven Development",
+    "BDD"
+   ],
+   [
+    "Unit Testing",
+    "unit tests"
+   ],
+   [
+    "Integration Testing",
+    "integration tests"
+   ],
+   [
+    "End-to-End Testing",
+    "E2E",
+    "end-to-end tests"
+   ],
+   [
+    "Test Automation",
+    "automated tests"
+   ],
+   [
+    "QA",
+    "Quality Assurance"
+   ],
+   [
+    "Load Testing",
+    "JMeter"
+   ],
+   [
+    "Visual Regression"
+   ]
+  ],
+  "data": [
+   [
+    "PostgreSQL",
+    "Postgres"
+   ],
+   [
+    "MySQL"
+   ],
+   [
+    "MariaDB"
+   ],
+   [
+    "SQLite"
+   ],
+   [
+    "MongoDB"
+   ],
+   [
+    "Redis"
+   ],
+   [
+    "DynamoDB"
+   ],
+   [
+    "Cassandra"
+   ],
+   [
+    "Neo4j"
+   ],
+   [
+    "Snowflake"
+   ],
+   [
+    "BigQuery"
+   ],
+   [
+    "Redshift"
+   ],
+   [
+    "Databricks"
+   ],
+   [
+    "Spark",
+    "Apache Spark"
+   ],
+   [
+    "Hadoop"
+   ],
+   [
+    "Airflow",
+    "Apache Airflow"
+   ],
+   [
+    "dbt"
+   ],
+   [
+    "Tableau"
+   ],
+   [
+    "Power BI"
+   ],
+   [
+    "Looker"
+   ],
+   [
+    "Metabase"
+   ],
+   [
+    "Excel"
+   ],
+   [
+    "ETL",
+    "ELT",
+    "data pipelines"
+   ],
+   [
+    "Data Warehousing",
+    "data warehouse"
+   ],
+   [
+    "Data Modeling"
+   ],
+   [
+    "Data Analysis",
+    "data analytics"
+   ],
+   [
+    "Data Visualization"
+   ],
+   [
+    "Data Engineering"
+   ],
+   [
+    "Data Science"
+   ],
+   [
+    "Statistics",
+    "statistical analysis"
+   ],
+   [
+    "A/B Testing",
+    "experimentation",
+    "split testing"
+   ],
+   [
+    "Pandas"
+   ],
+   [
+    "NumPy"
+   ],
+   [
+    "Jupyter"
+   ],
+   [
+    "Prisma"
+   ],
+   [
+    "TypeORM"
+   ],
+   [
+    "Sequelize"
+   ],
+   [
+    "Hibernate"
+   ],
+   [
+    "ORM"
+   ],
+   [
+    "Database Design"
+   ],
+   [
+    "Query Optimization"
+   ],
+   [
+    "Caching"
+   ],
+   [
+    "Big Data"
+   ]
+  ],
+  "ai": [
+   [
+    "Machine Learning",
+    "ML"
+   ],
+   [
+    "Deep Learning"
+   ],
+   [
+    "Artificial Intelligence",
+    "AI"
+   ],
+   [
+    "NLP",
+    "Natural Language Processing"
+   ],
+   [
+    "Computer Vision"
+   ],
+   [
+    "LLM",
+    "large language models",
+    "LLMs"
+   ],
+   [
+    "Generative AI",
+    "GenAI"
+   ],
+   [
+    "Prompt Engineering"
+   ],
+   [
+    "RAG",
+    "Retrieval-Augmented Generation"
+   ],
+   [
+    "TensorFlow"
+   ],
+   [
+    "PyTorch"
+   ],
+   [
+    "scikit-learn",
+    "sklearn"
+   ],
+   [
+    "Hugging Face"
+   ],
+   [
+    "LangChain"
+   ],
+   [
+    "OpenAI API"
+   ],
+   [
+    "MLOps"
+   ],
+   [
+    "Vector Databases",
+    "pgvector",
+    "Pinecone"
+   ],
+   [
+    "Recommendation Systems"
+   ]
+  ],
+  "security": [
+   [
+    "Security"
+   ],
+   [
+    "Application Security",
+    "AppSec"
+   ],
+   [
+    "OWASP"
+   ],
+   [
+    "Penetration Testing",
+    "pentesting"
+   ],
+   [
+    "Encryption"
+   ],
+   [
+    "Zero Trust"
+   ],
+   [
+    "SOC 2",
+    "SOC2"
+   ],
+   [
+    "GDPR"
+   ],
+   [
+    "HIPAA"
+   ],
+   [
+    "PCI DSS",
+    "PCI",
+    "PCI-compliant"
+   ],
+   [
+    "ISO 27001"
+   ],
+   [
+    "IAM"
+   ],
+   [
+    "Compliance"
+   ],
+   [
+    "Threat Modeling"
+   ],
+   [
+    "Vulnerability Management"
+   ],
+   [
+    "Cryptography"
+   ]
+  ],
+  "architecture": [
+   [
+    "System Design"
+   ],
+   [
+    "Distributed Systems"
+   ],
+   [
+    "Scalability",
+    "scalable"
+   ],
+   [
+    "Domain-Driven Design",
+    "DDD"
+   ],
+   [
+    "Clean Architecture"
+   ],
+   [
+    "Design Patterns"
+   ],
+   [
+    "Monorepo",
+    "monorepos"
+   ],
+   [
+    "Technical Architecture",
+    "architecture"
+   ],
+   [
+    "API Gateway"
+   ],
+   [
+    "CQRS"
+   ],
+   [
+    "Event Sourcing"
+   ],
+   [
+    "Performance Tuning"
+   ],
+   [
+    "Technical Debt"
+   ],
+   [
+    "Refactoring"
+   ],
+   [
+    "Code Review",
+    "code reviews"
+   ],
+   [
+    "Legacy Migration",
+    "migration"
+   ],
+   [
+    "Open Source",
+    "open-source"
+   ],
+   [
+    "Embedded Systems"
+   ],
+   [
+    "IoT"
+   ],
+   [
+    "Blockchain"
+   ],
+   [
+    "Real-Time Systems"
+   ],
+   [
+    "Concurrency",
+    "multithreading"
+   ],
+   [
+    "Algorithms",
+    "data structures"
+   ],
+   [
+    "Object-Oriented Programming",
+    "OOP"
+   ],
+   [
+    "Functional Programming"
+   ]
+  ],
+  "product": [
+   [
+    "Product Management",
+    "product manager"
+   ],
+   [
+    "Roadmapping",
+    "roadmap"
+   ],
+   [
+    "Product Strategy"
+   ],
+   [
+    "Product Discovery"
+   ],
+   [
+    "User Research",
+    "customer research"
+   ],
+   [
+    "User Stories"
+   ],
+   [
+    "Requirements Gathering"
+   ],
+   [
+    "PRD",
+    "product requirements"
+   ],
+   [
+    "OKRs"
+   ],
+   [
+    "KPIs",
+    "metrics"
+   ],
+   [
+    "Go-to-Market",
+    "GTM"
+   ],
+   [
+    "Market Analysis"
+   ],
+   [
+    "Competitive Analysis"
+   ],
+   [
+    "Prioritization",
+    "backlog prioritization"
+   ],
+   [
+    "Backlog Grooming",
+    "backlog refinement"
+   ],
+   [
+    "Customer Success"
+   ],
+   [
+    "Stakeholder Management",
+    "stakeholders"
+   ],
+   [
+    "Pricing"
+   ],
+   [
+    "Growth",
+    "growth marketing"
+   ],
+   [
+    "Analytics"
+   ],
+   [
+    "Mixpanel"
+   ],
+   [
+    "Amplitude"
+   ],
+   [
+    "Google Analytics",
+    "GA4"
+   ],
+   [
+    "Product Analytics"
+   ],
+   [
+    "Customer Feedback"
+   ],
+   [
+    "Business Analysis"
+   ],
+   [
+    "Process Improvement"
+   ]
+  ],
+  "project": [
+   [
+    "Agile"
+   ],
+   [
+    "Scrum"
+   ],
+   [
+    "Kanban"
+   ],
+   [
+    "Lean"
+   ],
+   [
+    "Waterfall"
+   ],
+   [
+    "Project Management"
+   ],
+   [
+    "Program Management"
+   ],
+   [
+    "Jira"
+   ],
+   [
+    "Confluence"
+   ],
+   [
+    "Asana"
+   ],
+   [
+    "Trello"
+   ],
+   [
+    "Linear"
+   ],
+   [
+    "Notion"
+   ],
+   [
+    "PMP"
+   ],
+   [
+    "Sprint Planning"
+   ],
+   [
+    "Risk Management"
+   ],
+   [
+    "Budgeting",
+    "budget management"
+   ],
+   [
+    "Resource Planning"
+   ],
+   [
+    "Cross-Functional",
+    "cross-functional teams"
+   ],
+   [
+    "Release Planning"
+   ],
+   [
+    "SAFe"
+   ]
+  ],
+  "design": [
+   [
+    "UX",
+    "user experience"
+   ],
+   [
+    "UI",
+    "user interface"
+   ],
+   [
+    "UX Design"
+   ],
+   [
+    "UI Design"
+   ],
+   [
+    "Figma"
+   ],
+   [
+    "Sketch"
+   ],
+   [
+    "Adobe XD"
+   ],
+   [
+    "Photoshop"
+   ],
+   [
+    "Illustrator"
+   ],
+   [
+    "InVision"
+   ],
+   [
+    "Wireframing",
+    "wireframes"
+   ],
+   [
+    "Prototyping",
+    "prototypes"
+   ],
+   [
+    "Usability Testing",
+    "usability"
+   ],
+   [
+    "Design Thinking"
+   ],
+   [
+    "Interaction Design"
+   ],
+   [
+    "Visual Design"
+   ],
+   [
+    "Information Architecture"
+   ],
+   [
+    "Typography"
+   ],
+   [
+    "Branding",
+    "brand identity"
+   ],
+   [
+    "Motion Design"
+   ],
+   [
+    "Design Tokens"
+   ],
+   [
+    "User Flows"
+   ],
+   [
+    "Persona",
+    "personas"
+   ],
+   [
+    "Responsive Web Design"
+   ]
+  ],
+  "marketing": [
+   [
+    "SEO",
+    "search engine optimization"
+   ],
+   [
+    "SEM"
+   ],
+   [
+    "Content Marketing"
+   ],
+   [
+    "Content Strategy"
+   ],
+   [
+    "Copywriting"
+   ],
+   [
+    "Email Marketing"
+   ],
+   [
+    "Social Media"
+   ],
+   [
+    "Google Ads",
+    "AdWords"
+   ],
+   [
+    "Marketing Automation"
+   ],
+   [
+    "HubSpot"
+   ],
+   [
+    "Salesforce"
+   ],
+   [
+    "CRM"
+   ],
+   [
+    "Lead Generation"
+   ],
+   [
+    "Brand Strategy"
+   ],
+   [
+    "Public Relations",
+    "PR"
+   ],
+   [
+    "Technical Writing",
+    "documentation"
+   ],
+   [
+    "Editing",
+    "proofreading"
+   ],
+   [
+    "Sales"
+   ],
+   [
+    "Account Management"
+   ],
+   [
+    "Customer Support"
+   ],
+   [
+    "Negotiation"
+   ]
+  ],
+  "soft": [
+   [
+    "Leadership",
+    "lead teams",
+    "team lead",
+    "technical lead",
+    "tech lead"
+   ],
+   [
+    "Mentoring",
+    "mentor",
+    "mentorship",
+    "coaching"
+   ],
+   [
+    "Communication",
+    "written communication",
+    "verbal communication"
+   ],
+   [
+    "Collaboration",
+    "teamwork",
+    "collaborate"
+   ],
+   [
+    "Problem Solving",
+    "problem-solving"
+   ],
+   [
+    "Critical Thinking"
+   ],
+   [
+    "Time Management"
+   ],
+   [
+    "Adaptability"
+   ],
+   [
+    "Ownership",
+    "self-starter",
+    "autonomy"
+   ],
+   [
+    "Presentation Skills",
+    "public speaking",
+    "presentations"
+   ],
+   [
+    "Conflict Resolution"
+   ],
+   [
+    "Decision Making"
+   ],
+   [
+    "Strategic Thinking"
+   ],
+   [
+    "Attention to Detail"
+   ],
+   [
+    "Creativity"
+   ],
+   [
+    "Customer Focus"
+   ],
+   [
+    "Facilitation"
+   ],
+   [
+    "Hiring",
+    "recruiting",
+    "interviewing"
+   ],
+   [
+    "Team Building"
+   ],
+   [
+    "Remote Work",
+    "distributed teams"
+   ]
+  ],
+  "finance_ops": [
+   [
+    "Financial Modeling"
+   ],
+   [
+    "Forecasting"
+   ],
+   [
+    "Accounting"
+   ],
+   [
+    "QuickBooks"
+   ],
+   [
+    "SAP"
+   ],
+   [
+    "Oracle"
+   ],
+   [
+    "ERP"
+   ],
+   [
+    "Supply Chain"
+   ],
+   [
+    "Logistics"
+   ],
+   [
+    "Procurement"
+   ],
+   [
+    "Operations"
+   ],
+   [
+    "Six Sigma"
+   ],
+   [
+    "Process Automation"
+   ],
+   [
+    "Zapier"
+   ],
+   [
+    "RPA"
+   ],
+   [
+    "Payments",
+    "payment processing"
+   ],
+   [
+    "Stripe"
+   ],
+   [
+    "PayPal"
+   ],
+   [
+    "Billing"
+   ],
+   [
+    "Fintech"
+   ],
+   [
+    "Healthcare IT"
+   ],
+   [
+    "E-commerce",
+    "ecommerce"
+   ],
+   [
+    "Shopify"
+   ],
+   [
+    "WordPress"
+   ],
+   [
+    "Webflow"
+   ],
+   [
+    "Contentful",
+    "headless CMS"
+   ],
+   [
+    "Salesforce Apex"
+   ]
+  ]
+ }
+}

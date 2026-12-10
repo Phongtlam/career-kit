@@ -1,0 +1,4 @@
+{
+  "note": "Total bytes of .next/static/**/*.js for the Professional theme scaffolded from fixtures/jane-doe/profile.json with all modules off, measured on the Phase 10 code before the optional modules landed. dev/test-modules.mjs fails when a modules-off build drifts more than the tolerance from it.",
+  "professional": { "staticJsBytes": 582475, "tolerance": 0.02 }
+}

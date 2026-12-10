@@ -1,0 +1,36 @@
+JANE DOE
+Senior Front-End and Full-Stack Engineer
+Springfield, CA | (555) 010-0199 | jane@example.com
+janedoe.example.com | www.linkedin.com/in/janedoe-example | github.com/janedoe-example
+
+SUMMARY
+Senior engineer with 10+ years building fast, accessible web products in React and TypeScript. Leads small teams, ships design systems and cares about measurable user impact.
+
+EXPERIENCE
+Northwind Logistics · Staff Frontend Engineer · Supply chain software | Mär 2022 – heute
+- Led a 6-engineer team rebuilding the shipment tracking app in React and TypeScript, cutting page load time 42%.
+- Introduced a shared component library adopted by 9 product teams, reducing duplicate UI code by 35%.
+- Designed a GraphQL gateway that served 1.2M requests per day with 99.95% uptime.
+- Mentored 5 engineers to promotion through pairing and design reviews.
+Contoso Retail · Senior Full-Stack Engineer · E-commerce | Juni 2019 – Feb. 2022
+- Built a checkout flow in Next.js and Node.js that lifted conversion 12% across 3 storefronts.
+- Migrated a 400-page legacy site to server-rendered React, improving Lighthouse performance from 48 to 91.
+- Cut API p95 latency from 820ms to 240ms by adding caching and query batching.
+- Ran an accessibility program that brought 14 key flows to WCAG 2.1 AA.
+Fabrikam Health · Software Engineer II · Digital health | Sept. 2016 – Mai 2019
+- Developed a patient scheduling portal used by 80,000 members, with 4.6 of 5 average satisfaction.
+- Automated end-to-end tests with Cypress, shrinking regression time from 3 days to 4 hours.
+- Integrated 5 third-party clinical APIs behind a typed service layer.
+Tailspin Analytics · Junior Developer · Business intelligence | Jul 2014 – Aug 2016
+- Built interactive dashboards in D3 and Angular for 30 enterprise clients.
+- Reduced report generation time 60% by moving aggregation from the browser to a Python service.
+- Wrote internal documentation that cut new-hire setup from 2 days to 3 hours.
+
+SKILLS
+Languages: TypeScript, JavaScript, Python, SQL, HTML, CSS
+Frameworks: React, Next.js, Node.js, GraphQL, Tailwind CSS, Angular
+Tooling and Testing: Vitest, Playwright, Cypress, Webpack, GitHub Actions, Docker
+Practices: Accessibility, Performance Optimization, Design Systems, Mentoring, Technical Writing
+
+EDUCATION
+State University · B.S. Computer Science | Sep 2010 – May 2014

@@ -1,0 +1,13 @@
+{
+  "name": "@career-kit/theme-fallback",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dev only: gives the fallback theme its own node_modules so site-core can type-check and build it in place. Not copied into scaffolded sites.",
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

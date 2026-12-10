@@ -1,0 +1,9 @@
+{
+  "name": "classic",
+  "font": "Calibri",
+  "sizes": { "name": 22, "label": 10.5, "heading": 11, "body": 9.5 },
+  "marginsIn": { "top": 0.375, "bottom": 0.375, "left": 0.5, "right": 0.5 },
+  "heading": { "caps": true, "rule": false },
+  "spacing": { "afterHeadingPt": 2, "betweenRolesPt": 3, "bulletIndentIn": 0.25 },
+  "page": "letter"
+}

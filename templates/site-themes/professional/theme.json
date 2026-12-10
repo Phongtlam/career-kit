@@ -1,0 +1,8 @@
+{
+  "name": "professional",
+  "title": "Professional",
+  "description": "Restrained and typographic, leads with the resume. Warm paper tones, a classic serif, hairline rules and one deep accent; light by default with a considered dark mode.",
+  "bestFor": ["corporate", "senior", "engineering leadership", "finance", "consulting"],
+  "supportedModules": ["timeline", "map", "feedImport", "scheduling"],
+  "preview": "preview.png"
+}

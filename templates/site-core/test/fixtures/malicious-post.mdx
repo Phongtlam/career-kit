@@ -1,0 +1,51 @@
+---
+title: "Malicious test post"
+description: "Test-only fixture: every dangerous construct a post could carry."
+date: "2024-01-01"
+---
+
+import Evil from "node:fs"
+
+export const stolen = process.env.SECRET_TOKEN
+
+# Heading
+
+Plain **markdown** with a [safe link](https://example.org/page) and a [relative link](/resume).
+
+<script>alert("script")</script>
+
+<iframe srcDoc="<script>alert('frame')</script>" src="https://evil.example"></iframe>
+
+<meta httpEquiv="refresh" content="0;url=https://evil.example" />
+
+<base href="https://evil.example/" />
+
+<form action="https://evil.example"><input name="x" /></form>
+
+<object data="https://evil.example/x.swf"></object>
+
+<embed src="https://evil.example/x.swf" />
+
+<style>body-hidden</style>
+
+<link rel="stylesheet" href="https://evil.example/x.css" />
+
+<div onClick="alert(1)" style="position:fixed" data-x="1">kept text</div>
+
+<img src="x" onError="alert(2)" alt="pic" />
+
+<Evil />
+
+{process.env.SECRET_TOKEN}
+
+[js link](javascript:alert(3))
+
+[data link](data:text/html;base64,PHNjcmlwdD5hbGVydCg0KTwvc2NyaXB0Pg==)
+
+<a href="javascript:alert(5)">raw js anchor</a>
+
+<a href="https://other.example/x">external anchor</a>
+
+```js
+const code = "<script>not executed</script>";
+```

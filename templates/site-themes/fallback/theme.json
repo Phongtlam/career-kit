@@ -1,0 +1,5 @@
+{
+  "name": "fallback",
+  "description": "Unstyled, semantic and accessible. Used by the core tests and as the starting point for a new theme.",
+  "supportedModules": []
+}

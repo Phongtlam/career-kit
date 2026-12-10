@@ -1,0 +1,14 @@
+{
+  "version": 8,
+  "name": "career-kit test style",
+  "sources": {},
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#cfe3ee"
+      }
+    }
+  ]
+}

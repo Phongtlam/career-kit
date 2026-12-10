@@ -1,0 +1,537 @@
+/* Professional: restrained, typographic, resume-forward. System fonts only (no network requests at run time).
+   Tokens first, then base, layout, sections, prose, print. Every text/background pair is at least 4.5:1 in both modes. */
+
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7;
+  --paper-raised: #f4f1ea;
+  --ink: #1b1b1f;
+  --muted: #5a5853; /* 6.6:1 on paper */
+  --accent: #7a1f2b; /* oxblood, 9.6:1 on paper */
+  --rule: #d9d4c8;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Source Serif 4", Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Modular scale, ratio 1.25 */
+  --step--1: 0.85rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.33rem;
+  --step-2: 1.66rem;
+  --step-3: clamp(1.9rem, 1.5rem + 1.6vw, 2.1rem);
+  --step-4: clamp(2.5rem, 1.9rem + 2.8vw, 3.5rem);
+
+  --measure: 68ch;
+  --page: 47.5rem; /* 760px */
+  --gutter: 1.25rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #16151a;
+    --paper-raised: #1e1d23;
+    --ink: #ece9e2;
+    --muted: #aaa69c; /* 7.6:1 on paper */
+    --accent: #e8a5ac; /* 9.2:1 on paper */
+    --rule: #38363e;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #16151a;
+  --paper-raised: #1e1d23;
+  --ink: #ece9e2;
+  --muted: #aaa69c;
+  --accent: #e8a5ac;
+  --rule: #38363e;
+}
+
+/* Base */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+p,
+ul,
+ol,
+dl {
+  margin: 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Shell */
+.pro-shell {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.pro-skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+  z-index: 10;
+}
+.pro-skip:focus {
+  left: var(--gutter);
+  top: 0.5rem;
+}
+.pro-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem var(--space-3);
+  padding: var(--space-3) 0 var(--space-2);
+}
+.pro-wordmark {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+.pro-wordmark:hover {
+  text-decoration: underline;
+}
+.pro-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+.pro-nav a {
+  color: var(--muted);
+  font-size: var(--step--1);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+}
+.pro-nav a:hover {
+  color: var(--ink);
+}
+.pro-nav a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.pro-toggle {
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.pro-toggle:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+.pro-main {
+  padding-bottom: var(--space-4);
+}
+.pro-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-3);
+  border-top: 1px solid var(--rule);
+  padding: var(--space-3) 0 var(--space-4);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+/* Hero */
+.pro-hero {
+  padding: var(--space-4) 0 var(--space-3);
+}
+.pro-name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--step-4);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-1);
+}
+.pro-role {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--muted);
+  line-height: 1.35;
+}
+.pro-summary {
+  max-width: var(--measure);
+  margin-top: var(--space-3);
+}
+.pro-place {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.pro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+}
+
+/* Sections */
+.pro-section {
+  border-top: 1px solid var(--rule);
+  padding: var(--space-3) 0 var(--space-3);
+}
+.pro-label {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 var(--space-3);
+}
+.pro-kicker {
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: var(--space-1);
+}
+.pro-empty {
+  color: var(--muted);
+}
+
+/* Entries: a narrow left column for dates and organisation, role and highlights on the right (wide screens) */
+.pro-entry {
+  display: grid;
+  gap: 0.25rem 0;
+  margin-bottom: var(--space-3);
+}
+.pro-entry:last-child {
+  margin-bottom: 0;
+}
+.pro-entry-meta p {
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+.pro-org {
+  font-weight: 600;
+}
+.pro-org a {
+  color: var(--ink);
+}
+.pro-dates {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pro-entry-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--step-1);
+  line-height: 1.3;
+  margin: 0 0 0.25rem;
+}
+.pro-entry-title a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+}
+.pro-entry-title a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.pro-entry-body > p {
+  max-width: var(--measure);
+}
+.pro-highlights {
+  padding-left: 1.1rem;
+  max-width: var(--measure);
+  margin-top: 0.5rem;
+}
+.pro-highlights li {
+  margin-bottom: 0.4rem;
+}
+.pro-highlights li::marker {
+  color: var(--muted);
+}
+.pro-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+}
+.pro-posts {
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 900px) {
+  .pro-entry {
+    grid-template-columns: 9.5rem 1fr;
+    column-gap: 1.75rem;
+  }
+}
+
+/* Resume page */
+.pro-resume-head {
+  padding: var(--space-4) 0 var(--space-3);
+}
+.pro-formats {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.pro-line {
+  margin-bottom: 0.5rem;
+}
+.pro-plain {
+  list-style: none;
+  padding: 0;
+}
+.pro-plain li {
+  margin-bottom: 0.35rem;
+}
+.pro-contact span {
+  display: inline-block;
+  min-width: 5.5rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.pro-skills div {
+  display: grid;
+  gap: 0 var(--space-3);
+  margin-bottom: 0.5rem;
+}
+.pro-skills dt {
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+.pro-skills dd {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .pro-skills div {
+    grid-template-columns: 9.5rem 1fr;
+    column-gap: 1.75rem;
+  }
+}
+
+/* Post */
+.pro-back {
+  font-size: var(--step--1);
+  margin-top: var(--space-2);
+}
+.pro-post-head {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pro-post-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--step-3);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-1);
+}
+.pro-post-meta {
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+.pro-post-foot {
+  border-top: 1px solid var(--rule);
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  font-size: var(--step--1);
+}
+.pro-prose {
+  padding-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+.pro-prose > * {
+  max-width: var(--measure);
+}
+.pro-prose p,
+.pro-prose ul,
+.pro-prose ol,
+.pro-prose blockquote,
+.pro-prose pre {
+  margin: 0 0 var(--space-2);
+}
+.pro-prose h2,
+.pro-prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: var(--space-4) 0 var(--space-1);
+}
+.pro-prose h2 {
+  font-size: var(--step-2);
+}
+.pro-prose h3 {
+  font-size: var(--step-1);
+}
+.pro-prose ul,
+.pro-prose ol {
+  padding-left: 1.4rem;
+}
+.pro-prose li {
+  margin-bottom: 0.3rem;
+}
+.pro-prose blockquote {
+  border-left: 3px solid var(--rule);
+  padding-left: var(--space-2);
+  color: var(--muted);
+  font-style: italic;
+}
+.pro-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--paper-raised);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.pro-prose pre {
+  background: var(--paper-raised);
+  padding: var(--space-2);
+  overflow-x: auto;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.pro-prose pre code {
+  background: none;
+  padding: 0;
+}
+.pro-prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: var(--space-4) 0;
+}
+
+/* Motion: only the subtle transitions above, and none when the reader asks for less */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: the resume page fits a sheet of paper; chrome and controls are hidden */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  :root,
+  :root[data-theme="dark"] {
+    --paper: #fff;
+    --paper-raised: #fff;
+    --ink: #000;
+    --muted: #333;
+    --accent: #000;
+    --rule: #999;
+  }
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+    background: #fff;
+    color: #000;
+  }
+  .pro-header,
+  .pro-footer,
+  .pro-skip,
+  .pro-noprint,
+  .pro-back {
+    display: none !important;
+  }
+  .pro-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .pro-main {
+    padding-bottom: 0;
+  }
+  .pro-resume-head,
+  .pro-hero {
+    padding: 0 0 0.5rem;
+  }
+  .pro-name {
+    font-size: 24pt;
+  }
+  .pro-role {
+    font-size: 11pt;
+  }
+  .pro-section {
+    padding: 0.6rem 0;
+    break-inside: auto;
+  }
+  .pro-entry {
+    break-inside: avoid;
+    margin-bottom: 0.7rem;
+    grid-template-columns: 8rem 1fr;
+    column-gap: 1.2rem;
+  }
+  .pro-entry-title {
+    font-size: 11pt;
+  }
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}
+
+/* Optional modules (timeline, map, feed import, scheduling): core components read these --ck-* variables. */
+.ck-module {
+  --ck-fg: var(--ink);
+  --ck-muted: var(--muted);
+  --ck-accent: var(--accent);
+  --ck-on-accent: var(--paper);
+  --ck-line: var(--rule);
+  --ck-card: var(--paper-raised);
+  --ck-radius: 2px;
+}

@@ -1,0 +1,14 @@
+# Format of the LOCAL forbidden list. Copy this file to dev/forbidden.local.txt (gitignored) and add your own
+# entries, or point $CAREER_KIT_FORBIDDEN_LIST at a file kept outside the repo. Never commit the real list.
+#
+# Entries are digests of lowercased, NFKC-normalized tokens. The scan hashes every token, every adjacent
+# token pair (joined by a space) and every sub-part split on @ . _ - and fails on a match.
+#
+# Legacy lines: unsalted SHA-256 (bare hex, or prefixed with sha256:)
+#   printf %s "<lowercased token>" | shasum -a 256
+# Keyed lines (preferred, resist guessing): a `key: <hex>` line, then `hmac:<hex>` lines
+#   node -e 'console.log(require("crypto").createHmac("sha256",Buffer.from(process.argv[1],"hex")).update(process.argv[2]).digest("hex"))' <key-hex> "<lowercased token>"
+#
+# key: 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
+# This digest is of the fictional token "examplefictionaltoken":
+sha256:d930407a612f5de48f4a3b2eadf90dc84a3bde9c58b18ececbd1cd559b110de1

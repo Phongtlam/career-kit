@@ -1,0 +1,88 @@
+/* Structure only. A theme sets --ck-fg, --ck-muted, --ck-accent, --ck-line, --ck-card and --ck-radius on .ck-module. */
+.ck-module {
+  color: var(--ck-fg, inherit);
+}
+.ck-timeline-span {
+  margin: 0 0 1rem;
+  color: var(--ck-muted, inherit);
+  font-size: 0.9rem;
+}
+.ck-timeline-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-left: 2px solid var(--ck-line, currentColor);
+  padding-left: 1.25rem;
+}
+.ck-timeline-item {
+  position: relative;
+  scroll-margin: 1rem;
+}
+.ck-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.25rem - 0.45rem - 1px);
+  top: 0.35rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--ck-accent, currentColor);
+  border: 2px solid var(--ck-card, transparent);
+}
+.ck-timeline-item:focus-visible {
+  outline: 2px solid var(--ck-accent, currentColor);
+  outline-offset: 4px;
+  border-radius: var(--ck-radius, 4px);
+}
+.ck-timeline-year {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ck-accent, inherit);
+}
+.ck-timeline-card {
+  padding: 0.75rem 1rem;
+  background: var(--ck-card, transparent);
+  border: 1px solid var(--ck-line, currentColor);
+  border-radius: var(--ck-radius, 4px);
+}
+.ck-timeline-card p {
+  margin: 0;
+}
+.ck-timeline-role {
+  font-weight: 650;
+}
+.ck-timeline-dates {
+  margin-top: 0.25rem !important;
+  color: var(--ck-muted, inherit);
+  font-size: 0.9rem;
+}
+
+/* Wide screens: one horizontal, scroll-snapping row with the years along a rule above the cards. */
+@media (min-width: 48rem) {
+  .ck-timeline-track {
+    flex-direction: row;
+    gap: 1rem;
+    border-left: 0;
+    padding: 0 0 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+  .ck-timeline-item {
+    flex: 0 0 16rem;
+    scroll-snap-align: start;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--ck-line, currentColor);
+  }
+  .ck-timeline-item::before {
+    left: 0;
+    top: calc(-0.45rem - 1px);
+  }
+  .ck-timeline-item .ck-timeline-card {
+    height: calc(100% - 0.5rem);
+  }
+}

@@ -1,0 +1,14 @@
+/* Readability only: system fonts, a measure, focus and skip-link visibility. No design. */
+:root { color-scheme: light dark; }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }
+.fb-shell { max-width: 46rem; margin: 0 auto; padding: 0 1rem 3rem; }
+.fb-skip { position: absolute; left: -999px; }
+.fb-skip:focus { position: static; display: inline-block; padding: 0.5rem; }
+.fb-nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+@media (prefers-color-scheme: dark) {
+  body { background: #121212; color: #ededed; }
+  a { color: #8ab4ff; }
+  a:visited { color: #c6a8ff; }
+}

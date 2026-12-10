@@ -1,0 +1,4 @@
+packages:
+  - scripts
+  - templates/site-core
+  - templates/site-themes/*
