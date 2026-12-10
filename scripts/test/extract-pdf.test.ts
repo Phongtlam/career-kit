@@ -59,4 +59,11 @@ describe("extract-pdf bundle", () => {
     const out = execFileSync("node", [join(dir, "extract-pdf.mjs"), pdfPath], { cwd: dir, encoding: "utf8" });
     expect(JSON.parse(out).sections[0].heading).toBe("SUMMARY");
   });
+
+  it("works on a runtime without Promise.withResolvers (Node 20)", () => {
+    const dist = join(__dirname, "..", "dist", "extract-pdf.mjs");
+    const hideIt = "data:text/javascript,delete%20Promise.withResolvers";
+    const out = execFileSync("node", ["--import", hideIt, dist, pdfPath], { encoding: "utf8" });
+    expect(JSON.parse(out).sections[0].heading).toBe("SUMMARY");
+  });
 });

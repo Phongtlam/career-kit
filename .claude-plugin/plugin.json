@@ -1,6 +1,6 @@
 {
   "name": "career-kit",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Build an ATS-safe resume, a portfolio site and cover letters from one career profile. The site ships SEO and agent-SEO out of the box.",
   "author": {
     "name": "career-kit contributors"

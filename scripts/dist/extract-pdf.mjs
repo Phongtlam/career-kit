@@ -57,6 +57,20 @@ async function runMain(main2) {
 // src/lib/pdf-text.ts
 import { readFileSync } from "node:fs";
 
+// src/lib/promise-polyfill.ts
+var P = Promise;
+if (typeof P.withResolvers !== "function") {
+  P.withResolvers = () => {
+    let resolve;
+    let reject;
+    const promise = new Promise((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { promise, resolve, reject };
+  };
+}
+
 // ../node_modules/.pnpm/pdfjs-dist@6.5.438/node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs
 var __webpack_modules__ = {
   /***/
@@ -1048,8 +1062,8 @@ var get_iterator_method_internal_namespaceFn = /* @__PURE__ */ __webpack_require
 var get_method_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((module) => {
   var aCallable = a_callable_namespaceFn();
   var isNullOrUndefined = is_null_or_undefined_namespaceFn();
-  module.exports = function(V, P) {
-    var func = V[P];
+  module.exports = function(V, P2) {
+    var func = V[P2];
     return isNullOrUndefined(func) ? void 0 : aCallable(func);
   };
 });
@@ -1758,14 +1772,14 @@ var object_define_property_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(
   var ENUMERABLE = "enumerable";
   var CONFIGURABLE = "configurable";
   var WRITABLE = "writable";
-  exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P, Attributes) {
+  exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P2, Attributes) {
     anObject(O);
-    P = toPropertyKey(P);
+    P2 = toPropertyKey(P2);
     anObject(Attributes);
-    if (typeof O === "function" && P === "prototype" && "value" in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
-      var current = $getOwnPropertyDescriptor(O, P);
+    if (typeof O === "function" && P2 === "prototype" && "value" in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
+      var current = $getOwnPropertyDescriptor(O, P2);
       if (current && current[WRITABLE]) {
-        O[P] = Attributes.value;
+        O[P2] = Attributes.value;
         Attributes = {
           configurable: CONFIGURABLE in Attributes ? Attributes[CONFIGURABLE] : current[CONFIGURABLE],
           enumerable: ENUMERABLE in Attributes ? Attributes[ENUMERABLE] : current[ENUMERABLE],
@@ -1773,17 +1787,17 @@ var object_define_property_namespaceFn = /* @__PURE__ */ __webpack_require__.cw(
         };
       }
     }
-    return $defineProperty(O, P, Attributes);
-  } : $defineProperty : function defineProperty(O, P, Attributes) {
+    return $defineProperty(O, P2, Attributes);
+  } : $defineProperty : function defineProperty(O, P2, Attributes) {
     anObject(O);
-    P = toPropertyKey(P);
+    P2 = toPropertyKey(P2);
     anObject(Attributes);
     if (IE8_DOM_DEFINE) try {
-      return $defineProperty(O, P, Attributes);
+      return $defineProperty(O, P2, Attributes);
     } catch (error) {
     }
     if ("get" in Attributes || "set" in Attributes) throw new $TypeError("Accessors not supported");
-    if ("value" in Attributes) O[P] = Attributes.value;
+    if ("value" in Attributes) O[P2] = Attributes.value;
     return O;
   };
 });
@@ -1797,14 +1811,14 @@ var object_get_own_property_descriptor_namespaceFn = /* @__PURE__ */ __webpack_r
   var hasOwn = has_own_property_namespaceFn();
   var IE8_DOM_DEFINE = ie8_dom_define_namespaceFn();
   var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-  exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
+  exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P2) {
     O = toIndexedObject(O);
-    P = toPropertyKey(P);
+    P2 = toPropertyKey(P2);
     if (IE8_DOM_DEFINE) try {
-      return $getOwnPropertyDescriptor(O, P);
+      return $getOwnPropertyDescriptor(O, P2);
     } catch (error) {
     }
-    if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
+    if (hasOwn(O, P2)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P2), O[P2]);
   };
 });
 var object_get_own_property_names_namespaceFn = /* @__PURE__ */ __webpack_require__.cw((__unused_webpack_module, exports) => {
@@ -68940,8 +68954,8 @@ var get_iterator_method_internal_namespaceFn2 = /* @__PURE__ */ __webpack_requir
 var get_method_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((module) => {
   var aCallable = a_callable_namespaceFn2();
   var isNullOrUndefined = is_null_or_undefined_namespaceFn2();
-  module.exports = function(V, P) {
-    var func = V[P];
+  module.exports = function(V, P2) {
+    var func = V[P2];
     return isNullOrUndefined(func) ? void 0 : aCallable(func);
   };
 });
@@ -69673,14 +69687,14 @@ var object_define_property_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.c
   var ENUMERABLE = "enumerable";
   var CONFIGURABLE = "configurable";
   var WRITABLE = "writable";
-  exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P, Attributes) {
+  exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P2, Attributes) {
     anObject(O);
-    P = toPropertyKey(P);
+    P2 = toPropertyKey(P2);
     anObject(Attributes);
-    if (typeof O === "function" && P === "prototype" && "value" in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
-      var current = $getOwnPropertyDescriptor(O, P);
+    if (typeof O === "function" && P2 === "prototype" && "value" in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
+      var current = $getOwnPropertyDescriptor(O, P2);
       if (current && current[WRITABLE]) {
-        O[P] = Attributes.value;
+        O[P2] = Attributes.value;
         Attributes = {
           configurable: CONFIGURABLE in Attributes ? Attributes[CONFIGURABLE] : current[CONFIGURABLE],
           enumerable: ENUMERABLE in Attributes ? Attributes[ENUMERABLE] : current[ENUMERABLE],
@@ -69688,17 +69702,17 @@ var object_define_property_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.c
         };
       }
     }
-    return $defineProperty(O, P, Attributes);
-  } : $defineProperty : function defineProperty(O, P, Attributes) {
+    return $defineProperty(O, P2, Attributes);
+  } : $defineProperty : function defineProperty(O, P2, Attributes) {
     anObject(O);
-    P = toPropertyKey(P);
+    P2 = toPropertyKey(P2);
     anObject(Attributes);
     if (IE8_DOM_DEFINE) try {
-      return $defineProperty(O, P, Attributes);
+      return $defineProperty(O, P2, Attributes);
     } catch (error) {
     }
     if ("get" in Attributes || "set" in Attributes) throw new $TypeError("Accessors not supported");
-    if ("value" in Attributes) O[P] = Attributes.value;
+    if ("value" in Attributes) O[P2] = Attributes.value;
     return O;
   };
 });
@@ -69712,14 +69726,14 @@ var object_get_own_property_descriptor_namespaceFn2 = /* @__PURE__ */ __webpack_
   var hasOwn = has_own_property_namespaceFn2();
   var IE8_DOM_DEFINE = ie8_dom_define_namespaceFn2();
   var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-  exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
+  exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P2) {
     O = toIndexedObject(O);
-    P = toPropertyKey(P);
+    P2 = toPropertyKey(P2);
     if (IE8_DOM_DEFINE) try {
-      return $getOwnPropertyDescriptor(O, P);
+      return $getOwnPropertyDescriptor(O, P2);
     } catch (error) {
     }
-    if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
+    if (hasOwn(O, P2)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P2), O[P2]);
   };
 });
 var object_get_own_property_names_namespaceFn2 = /* @__PURE__ */ __webpack_require__2.cw((__unused_webpack_module, exports) => {
@@ -71064,7 +71078,7 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__2.cw(() => {
     var val = holder[name];
     var unmodified = node && val === node.value;
     var context = unmodified && typeof node.source == "string" ? { source: node.source } : {};
-    var elementRecordsLen, keys, len, i, P;
+    var elementRecordsLen, keys, len, i, P2;
     if (isObject(val)) {
       var nodeIsArray = isArray(val);
       var nodes = unmodified ? node.nodes : nodeIsArray ? [] : {};
@@ -71078,8 +71092,8 @@ var es_json_parse_namespaceFn = /* @__PURE__ */ __webpack_require__2.cw(() => {
         keys = enumerableOwnProperties(val);
         len = lengthOfArrayLike(keys);
         for (i = 0; i < len; i++) {
-          P = keys[i];
-          internalizeProperty(val, P, internalize(val, P, reviver, hasOwn(nodes, P) ? nodes[P] : void 0));
+          P2 = keys[i];
+          internalizeProperty(val, P2, internalize(val, P2, reviver, hasOwn(nodes, P2) ? nodes[P2] : void 0));
         }
       }
     }

@@ -1,5 +1,6 @@
 // PDF text extraction (shared by the extract-pdf and ats-check CLIs; not a CLI entry itself).
 import { readFileSync } from "node:fs";
+import "./promise-polyfill"; // must load before pdfjs (Node 20 support)
 // The worker is imported statically so the bundle needs no separate worker file (pdfjs uses it in-thread).
 import * as pdfWorker from "pdfjs-dist/legacy/build/pdf.worker.mjs";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
