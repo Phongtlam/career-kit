@@ -25,9 +25,6 @@ export function Layout({ children, nav, siteName }: LayoutProps) {
       <main id="main">{children}</main>
       <footer>
         <p>{siteName}</p>
-        <p>
-          Machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/resume.json">resume.json</a>, <a href="/rss.xml">RSS</a>
-        </p>
       </footer>
     </div>
   );

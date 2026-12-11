@@ -14,9 +14,11 @@ describe("metadata", () => {
     expect(m.alternates?.canonical).toBe("/");
     expect((m.openGraph as { type: string }).type).toBe("profile");
   });
-  it("every page links its markdown twin and the RSS feed", () => {
+  it("every page links its markdown twin, the RSS feed and resume.json", () => {
     const m = pageMetadata(siteConfig, { path: "/resume", title: "Resume", markdownPath: "/resume.md" });
-    expect(m.alternates?.types).toMatchObject({ "text/markdown": "/resume.md", "application/rss+xml": "/rss.xml" });
+    expect(m.alternates?.types).toMatchObject({
+      "text/markdown": "/resume.md", "application/rss+xml": "/rss.xml", "application/json": "/resume.json",
+    });
   });
   it("posts are articles with their own og image and a canonical", () => {
     const post = loadPosts()[0]!;

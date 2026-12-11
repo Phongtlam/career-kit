@@ -38,6 +38,9 @@ test.describe("metadata on every route", () => {
       expect(await page.locator('meta[name="twitter:card"]').getAttribute("content")).toBe("summary_large_image");
       expect(await page.locator('meta[name="twitter:creator"]').getAttribute("content")).toBe(`@${siteConfig.twitter}`);
       expect(await page.locator('link[rel="alternate"][type="application/rss+xml"]').count()).toBeGreaterThan(0);
+      expect(await page.locator('link[rel="alternate"][type="application/json"][href$="/resume.json"]').count()).toBe(1);
+      // Machine files are found through head links and conventions, not visible footer links.
+      expect(await page.locator('footer a[href$="/llms.txt"], footer a[href$="/resume.json"], footer a[href$="/rss.xml"]').count()).toBe(0);
       await expect(page.locator("html")).toHaveAttribute("lang", siteConfig.locale);
     });
   }

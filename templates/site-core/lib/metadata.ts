@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { postModified, type Post } from "./posts";
 import type { SiteConfig } from "./site-config-types";
-import { HOME_OG_IMAGE_PATH, RSS_PATH, absoluteUrl, postMarkdownPath, postOgImagePath, postPath } from "./urls";
+import { HOME_OG_IMAGE_PATH, RESUME_JSON_PATH, RSS_PATH, absoluteUrl, postMarkdownPath, postOgImagePath, postPath } from "./urls";
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
@@ -31,6 +31,7 @@ function alternates(path: string, markdownPath: string | undefined): NonNullable
     types: {
       ...(markdownPath ? { [MARKDOWN_TYPE]: markdownPath } : {}),
       "application/rss+xml": RSS_PATH,
+      "application/json": RESUME_JSON_PATH,
     },
   };
 }
