@@ -107,6 +107,6 @@ function buildDocument(model: ResumeModel, p: Preset): Document {
   });
 }
 
-export async function renderDocx(model: ResumeModel, preset: Preset): Promise<Buffer> {
-  return normalizeZip(await Packer.toBuffer(buildDocument(model, preset)));
+export async function renderDocx(model: ResumeModel, preset: Preset): Promise<Uint8Array> {
+  return normalizeZip(await Packer.toArrayBuffer(buildDocument(model, preset)));
 }

@@ -49,7 +49,7 @@ export function modelFromBody(body: string): string[][] {
   return paragraphsOf(body).map((p) => p.map(plainText));
 }
 
-export async function renderLetterDocx(model: LetterModel): Promise<Buffer> {
+export async function renderLetterDocx(model: LetterModel): Promise<Uint8Array> {
   const doc = new Document({
     creator: "career-kit",
     lastModifiedBy: "career-kit",
@@ -70,5 +70,5 @@ export async function renderLetterDocx(model: LetterModel): Promise<Buffer> {
       ],
     }],
   });
-  return normalizeZip(await Packer.toBuffer(doc));
+  return normalizeZip(await Packer.toArrayBuffer(doc));
 }

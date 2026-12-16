@@ -30399,6 +30399,8 @@ var placeholderPattern = ({ start, end }) => new RegExp(`(?<=${escapeRegExp(star
 
 // src/lib/docx-util.ts
 var import_jszip = __toESM(require_lib3(), 1);
+var encoder = new TextEncoder();
+var decoder = new TextDecoder();
 var FIXED_DATE = new Date(Date.UTC(2e3, 0, 1));
 var FIXED_ISO = FIXED_DATE.toISOString().replace(/\.\d{3}Z$/, "Z");
 var DOCUMENT_PART = "word/document.xml";
@@ -30421,12 +30423,12 @@ async function normalizeZip(buffer) {
     let data = await entry.async("uint8array");
     if (name === "docProps/core.xml") {
       const xml = await entry.async("string");
-      data = Buffer.from(xml.replace(/(<dcterms:(?:created|modified)[^>]*>)[^<]*/g, `$1${FIXED_ISO}`));
+      data = encoder.encode(xml.replace(/(<dcterms:(?:created|modified)[^>]*>)[^<]*/g, `$1${FIXED_ISO}`));
     }
-    if (name === DOCUMENT_PART || name === RELS_PART) data = Buffer.from(renameIds(Buffer.from(data).toString("utf8"), ids));
+    if (name === DOCUMENT_PART || name === RELS_PART) data = encoder.encode(renameIds(decoder.decode(data), ids));
     out.file(name, data, { date: FIXED_DATE, createFolders: false });
   }
-  return out.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 6 } });
+  return out.generateAsync({ type: "uint8array", compression: "DEFLATE", compressionOptions: { level: 6 } });
 }
 
 // src/lib/resume-docx.ts
@@ -30523,7 +30525,7 @@ function buildDocument(model, p) {
   });
 }
 async function renderDocx(model, preset) {
-  return normalizeZip(await Packer.toBuffer(buildDocument(model, preset)));
+  return normalizeZip(await Packer.toArrayBuffer(buildDocument(model, preset)));
 }
 
 // src/lib/resume-html.ts

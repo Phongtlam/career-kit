@@ -1,5 +1,9 @@
 // Helpers shared by the resume and cover-letter DOCX writers: byte-for-byte reproducible zips.
+// Browser-safe: works on Uint8Array (a Node Buffer is one) and uses no Buffer API.
 import JSZip from "jszip";
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
 
 /** Fixed timestamp so identical input gives identical bytes. */
 export const FIXED_DATE = new Date(Date.UTC(2000, 0, 1));
@@ -20,7 +24,7 @@ const renameIds = (xml: string, ids: Map<string, string>) =>
   [...ids].reduce((acc, [from, to]) => acc.split(`"${from}"`).join(`"${to}"`), xml);
 
 /** Rewrites the zip with fixed entry dates, core-property timestamps and stable relationship ids. */
-export async function normalizeZip(buffer: Buffer): Promise<Buffer> {
+export async function normalizeZip(buffer: Uint8Array | ArrayBuffer): Promise<Uint8Array> {
   const source = await JSZip.loadAsync(buffer);
   const ids = stableLinkIds(await source.file(DOCUMENT_PART)!.async("string"));
   const out = new JSZip();
@@ -30,10 +34,10 @@ export async function normalizeZip(buffer: Buffer): Promise<Buffer> {
     let data: string | Uint8Array = await entry.async("uint8array");
     if (name === "docProps/core.xml") {
       const xml = await entry.async("string");
-      data = Buffer.from(xml.replace(/(<dcterms:(?:created|modified)[^>]*>)[^<]*/g, `$1${FIXED_ISO}`));
+      data = encoder.encode(xml.replace(/(<dcterms:(?:created|modified)[^>]*>)[^<]*/g, `$1${FIXED_ISO}`));
     }
-    if (name === DOCUMENT_PART || name === RELS_PART) data = Buffer.from(renameIds(Buffer.from(data).toString("utf8"), ids));
+    if (name === DOCUMENT_PART || name === RELS_PART) data = encoder.encode(renameIds(decoder.decode(data as Uint8Array), ids));
     out.file(name, data, { date: FIXED_DATE, createFolders: false });
   }
-  return out.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 6 } });
+  return out.generateAsync({ type: "uint8array", compression: "DEFLATE", compressionOptions: { level: 6 } });
 }
