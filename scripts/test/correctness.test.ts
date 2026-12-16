@@ -104,6 +104,18 @@ describe("C2 to C4 claim tracing", () => {
     const report = await trace("I want to join Woodgrove Payments. I have Payments expertise.", "I built checkout flows.", jd);
     expect(report.untraced.map((c) => c.text)).toContain("Payments");
   });
+
+  it("C4b does not flag a skill word inside a company name the JD names", async () => {
+    const jd = "# Backend Engineer\nStonehill Payments is hiring.";
+    const report = await trace("I want to join Stonehill Payments.", "I built checkout flows.", jd);
+    expect(report.untraced.map((c) => c.text)).toEqual([]);
+  });
+
+  it("C4c still flags the same skill word used outside the company name", async () => {
+    const jd = "# Backend Engineer\nStonehill Payments is hiring.";
+    const report = await trace("I want to join Stonehill Payments. I built payments systems.", "I built checkout flows.", jd);
+    expect(report.untraced.map((c) => c.text)).toEqual(["Payments"]);
+  });
 });
 
 describe("C5 letter stripping", () => {

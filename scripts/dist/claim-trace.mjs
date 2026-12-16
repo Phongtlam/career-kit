@@ -128959,12 +128959,13 @@ function extractClaims(letterBody, texts) {
   const traced = names.filter((n) => n.tracedTo !== null).map((n) => n.text);
   const own = names.filter((n) => n.tracedTo === "resume" || n.tracedTo === "answers").map((n) => n.text);
   const inOwnName = (term) => own.some((n) => findTerms(n).includes(term));
+  const skillText = traced.reduce((t, n) => t.split(n).join(" "), text);
   const nouns = properNounPhrasesIn(text).filter((p) => !traced.some((n) => n.includes(p))).map((p) => nounClaim(texts, p));
   return [
     ...numbersIn(text).map((n) => ({ text: n, kind: "number", tracedTo: origin(texts, (t) => hasNumber(t, n), false) })),
     ...names,
     ...nouns,
-    ...findTerms(text).filter((s) => !inOwnName(s)).map((s) => ({ text: s, kind: "skill", tracedTo: origin(texts, (t) => hasSkill(t, s), false) }))
+    ...findTerms(skillText).filter((s) => !inOwnName(s)).map((s) => ({ text: s, kind: "skill", tracedTo: origin(texts, (t) => hasSkill(t, s), false) }))
   ];
 }
 var significantWords = (s) => [...wordsIn(s)].filter((w) => w.length >= MIN_WORD && !STOPWORDS.has(w));
