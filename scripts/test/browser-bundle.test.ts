@@ -64,5 +64,6 @@ describe("browser bundle", () => {
     );
     expect(letter).toEqual([0x50, 0x4b]);
     expect(await run('CareerKit.renderHtml(CareerKit.buildResumeModel(jane), CareerKit.getPreset("classic"))')).toContain("Jane Doe");
+    expect(await run("CareerKit.renderTxt(CareerKit.buildResumeModel(jane))")).toContain("JANE DOE");
   });
 });

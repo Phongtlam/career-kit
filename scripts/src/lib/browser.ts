@@ -12,5 +12,6 @@ export { parseLetter } from "./letter";
 export { buildResumeModel, validateVariant, type ResumeModel, type Variant, type ModelOptions } from "./resume-model";
 export { getPreset, PRESET_NAMES, type Preset } from "./preset";
 export { renderHtml } from "./resume-html";
+export { renderMd, renderTxt } from "./resume-text";
 export { renderDocx } from "./resume-docx";
 export { renderLetterDocx, formatLetterDate, modelFromBody, type LetterModel } from "./letter-docx";
