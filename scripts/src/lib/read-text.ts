@@ -4,10 +4,9 @@ import { readFileSync, statSync } from "node:fs";
 import { extname } from "node:path";
 import { parseTxt } from "./ats-text";
 import { extractDocx } from "./docx-text";
+import { jsonStrings } from "./json-text";
 import type { ExtractedResume } from "./resume-shape";
 import { assertInputSize } from "./zip-guard";
-
-const CAREERKIT_EXTENSION = "x-careerkit";
 
 /** The ordered structure of a docx, pdf, txt or md file (txt and md are split into lines and bullets). */
 export async function readResume(path: string): Promise<ExtractedResume> {
@@ -21,13 +20,6 @@ export async function readResume(path: string): Promise<ExtractedResume> {
 
 function flatten(doc: ExtractedResume): string {
   return [...doc.preamble.map((p) => p.text), ...doc.sections.flatMap((s) => [s.heading, ...s.paragraphs.map((p) => p.text)])].join("\n");
-}
-
-function jsonStrings(value: unknown): string[] {
-  if (typeof value === "string") return [value];
-  if (Array.isArray(value)) return value.flatMap(jsonStrings);
-  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => (k === CAREERKIT_EXTENSION ? [] : jsonStrings(v)));
-  return [];
 }
 
 /** All the text of a document in any supported format. A json profile contributes its strings, without the bookkeeping. */

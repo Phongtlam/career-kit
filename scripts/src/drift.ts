@@ -12,7 +12,7 @@ import { extname } from "node:path";
 import { EXIT, UsageError, isMain, parseArgs, parseHttpOrigin, parsePositiveInt, runMain } from "./lib/cli";
 import { detectDrift, type DriftInput } from "./lib/drift-compare";
 import { fetchResumeJson, readJsonFile, readResumeFile } from "./lib/drift-sources";
-import { loadProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
 import { DEFAULT_MAX_BYTES, DEFAULT_TIMEOUT_MS } from "./lib/http-fetch";
 
 const USAGE = "usage: drift --profile <profile.json> [--resume <docx|pdf|txt|md>] [--site-data <profile.public.json>] [--site-url <http(s)://origin>] [--surface resume|pdf] [--timeout-ms <ms>] [--max-bytes <n>]";

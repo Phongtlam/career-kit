@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { traceLetter } from "../src/lib/claim-trace";
+import { traceLetter } from "../src/lib/claim-trace-files";
 import { htmlToBlocks } from "../src/lib/docx-text";
 import { claimableText } from "../src/lib/letter";
 import { mergeProfiles } from "../src/lib/merge";

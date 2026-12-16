@@ -6,7 +6,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { EXIT, UsageError, isMain, parseArgs, runMain } from "./lib/cli";
-import { loadProfile, validateProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
+import { validateProfile } from "./lib/profile";
 import { buildSiteFiles } from "./lib/site-files";
 
 export { DESCRIPTION_MAX, buildSiteFiles, firstSentence, type SiteFiles, type SiteOptions } from "./lib/site-files";

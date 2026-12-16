@@ -6,7 +6,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { EXIT, UsageError, isMain, parseArgs, runMain } from "./lib/cli";
 import { mergeProfiles, type Approvals } from "./lib/merge";
-import { loadProfile, validateProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
+import { validateProfile } from "./lib/profile";
 
 const USAGE = "usage: merge-profile <base.json> <incoming.json> [--apply --out <file> [--approve <approvals.json>]]";
 

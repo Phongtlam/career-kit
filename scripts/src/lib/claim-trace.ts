@@ -1,11 +1,9 @@
-// Claim tracing for cover letters: every number, proper noun and skill in the letter must appear in the
+// Claim tracing for cover letters (pure, string-based and browser-safe; the path-based wrapper is claim-trace-files.ts): every number, proper noun and skill in the letter must appear in the
 // candidate's own material (resume text, interview answers). Company and role names of the target job may
 // come from the JD; metrics and skills may not. Reuses the tailoring guard's claim extractors.
-import { readFileSync } from "node:fs";
 import { namesWithSkillWords, numbersIn, properNounPhrasesIn, wordsIn } from "./claims";
 import { jdBullets } from "./jd";
 import { claimableText, parseLetter } from "./letter";
-import { readDocumentText } from "./read-text";
 import { findTerms } from "./terms";
 
 export type ClaimKind = "number" | "proper-noun" | "skill";
@@ -28,9 +26,12 @@ export interface TraceReport {
   untraced: Claim[];
   coverage?: CoverageItem[];
 }
-export interface TraceOptions {
-  sources: string[];
+export interface TraceTextOptions {
+  /** Already-extracted text of the candidate's resume or profile. */
+  sourceTexts: string[];
+  /** Interview answers text. */
   answers?: string;
+  /** Job description text. */
   jd?: string;
   coverage?: boolean;
 }
@@ -97,14 +98,10 @@ export function coverageOf(jd: string, letterText: string, sourceText: string): 
     .map((b) => ({ requirement: b.text, covered: addressed(b.text, letterText), supported: addressed(b.text, sourceText) }));
 }
 
-export async function traceLetter(letterPath: string, options: TraceOptions): Promise<TraceReport> {
-  const { body } = parseLetter(readFileSync(letterPath, "utf8"));
-  const resume = (await Promise.all(options.sources.map(readDocumentText))).join("\n");
-  const texts: Texts = {
-    resume,
-    answers: options.answers ? readFileSync(options.answers, "utf8") : "",
-    jd: options.jd ? readFileSync(options.jd, "utf8") : "",
-  };
+/** Trace a letter given as markdown text against already-extracted source texts. */
+export function traceLetterText(letterMarkdown: string, options: TraceTextOptions): TraceReport {
+  const { body } = parseLetter(letterMarkdown);
+  const texts: Texts = { resume: options.sourceTexts.join("\n"), answers: options.answers ?? "", jd: options.jd ?? "" };
   const claims = extractClaims(body, texts);
   const untraced = claims.filter((c) => c.tracedTo === null);
   const report: TraceReport = { ok: untraced.length === 0, claims, untraced };

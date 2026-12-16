@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { EXIT, UsageError, isMain, parseArgs, runMain } from "./lib/cli";
 import { compareJd } from "./lib/jd";
-import { loadProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
 
 const USAGE = "usage: jd-keywords <jd.md|jd.txt> --profile <profile.json>";
 

@@ -127069,7 +127069,7 @@ var init_pdf_text = __esm({
   }
 });
 
-// src/lib/claim-trace.ts
+// src/lib/claim-trace-files.ts
 import { readFileSync as readFileSync4 } from "node:fs";
 
 // ../references/common-words.json
@@ -128936,6 +128936,59 @@ function claimableText(body) {
   return kept.filter((lines) => lines.length > 0).map((lines) => plainText(lines.join(" "))).join("\n\n");
 }
 
+// src/lib/claim-trace.ts
+var REQUIREMENT_HEADING = /requirement|qualification|must have|what you('| wi)ll (bring|need)/i;
+var MIN_WORD = 4;
+var WORD_OVERLAP = 0.5;
+var TERM_OVERLAP = 0.33;
+var STOPWORDS = /* @__PURE__ */ new Set(["with", "that", "this", "from", "have", "will", "your", "and", "the", "for", "are", "our", "you", "plus", "years", "strong", "deep", "experience", "knowledge", "familiarity", "excellent"]);
+var normalize = (s) => s.toLowerCase().replace(/\s+/g, " ");
+var hasNumber = (text, n) => numbersIn(text).includes(n);
+var escapeRegex2 = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+var hasPhrase = (text, phrase) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegex2(normalize(phrase)).replace(/ /g, "\\s+")}(?![\\p{L}\\p{N}])`, "u").test(normalize(text));
+var hasSkill = (text, skill) => findTerms(text).includes(skill);
+function origin(texts, test, allowJd) {
+  if (test(texts.resume)) return "resume";
+  if (test(texts.answers)) return "answers";
+  return allowJd && test(texts.jd) ? "jd" : null;
+}
+var nounClaim = (texts, p) => ({ text: p, kind: "proper-noun", tracedTo: origin(texts, (t) => hasPhrase(t, p), true) });
+function extractClaims(letterBody, texts) {
+  const text = claimableText(letterBody);
+  const names = namesWithSkillWords(text).map((p) => nounClaim(texts, p));
+  const traced = names.filter((n) => n.tracedTo !== null).map((n) => n.text);
+  const own = names.filter((n) => n.tracedTo === "resume" || n.tracedTo === "answers").map((n) => n.text);
+  const inOwnName = (term) => own.some((n) => findTerms(n).includes(term));
+  const nouns = properNounPhrasesIn(text).filter((p) => !traced.some((n) => n.includes(p))).map((p) => nounClaim(texts, p));
+  return [
+    ...numbersIn(text).map((n) => ({ text: n, kind: "number", tracedTo: origin(texts, (t) => hasNumber(t, n), false) })),
+    ...names,
+    ...nouns,
+    ...findTerms(text).filter((s) => !inOwnName(s)).map((s) => ({ text: s, kind: "skill", tracedTo: origin(texts, (t) => hasSkill(t, s), false) }))
+  ];
+}
+var significantWords = (s) => [...wordsIn(s)].filter((w) => w.length >= MIN_WORD && !STOPWORDS.has(w));
+var share = (items, inside) => items.length ? items.filter(inside).length / items.length : 0;
+function addressed(requirement, text) {
+  const terms = findTerms(requirement);
+  if (terms.length) return share(terms, (t) => hasSkill(text, t)) >= TERM_OVERLAP;
+  const words = wordsIn(text);
+  return share(significantWords(requirement), (w) => words.has(w)) >= WORD_OVERLAP;
+}
+function coverageOf(jd, letterText, sourceText) {
+  return jdBullets(jd).filter((b) => REQUIREMENT_HEADING.test(b.heading)).map((b) => ({ requirement: b.text, covered: addressed(b.text, letterText), supported: addressed(b.text, sourceText) }));
+}
+function traceLetterText(letterMarkdown, options) {
+  const { body } = parseLetter(letterMarkdown);
+  const texts = { resume: options.sourceTexts.join("\n"), answers: options.answers ?? "", jd: options.jd ?? "" };
+  const claims = extractClaims(body, texts);
+  const untraced = claims.filter((c) => c.tracedTo === null);
+  const report = { ok: untraced.length === 0, claims, untraced };
+  if (options.coverage) report.coverage = coverageOf(texts.jd, claimableText(body), `${texts.resume}
+${texts.answers}`);
+  return report;
+}
+
 // src/lib/read-text.ts
 import { readFileSync as readFileSync3, statSync as statSync2 } from "node:fs";
 import { extname } from "node:path";
@@ -129076,8 +129129,16 @@ async function extractDocx(path) {
   return groupIntoSections(htmlToBlocks(value));
 }
 
-// src/lib/read-text.ts
+// src/lib/json-text.ts
 var CAREERKIT_EXTENSION = "x-careerkit";
+function jsonStrings(value) {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(jsonStrings);
+  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => k === CAREERKIT_EXTENSION ? [] : jsonStrings(v));
+  return [];
+}
+
+// src/lib/read-text.ts
 async function readResume(path) {
   const ext = extname(path).toLowerCase();
   if (ext === ".docx") return extractDocx(path);
@@ -129088,12 +129149,6 @@ async function readResume(path) {
 function flatten3(doc) {
   return [...doc.preamble.map((p) => p.text), ...doc.sections.flatMap((s) => [s.heading, ...s.paragraphs.map((p) => p.text)])].join("\n");
 }
-function jsonStrings(value) {
-  if (typeof value === "string") return [value];
-  if (Array.isArray(value)) return value.flatMap(jsonStrings);
-  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => k === CAREERKIT_EXTENSION ? [] : jsonStrings(v));
-  return [];
-}
 async function readDocumentText(path) {
   const ext = extname(path).toLowerCase();
   if (ext === ".docx" || ext === ".pdf") return flatten3(await readResume(path));
@@ -129102,62 +129157,15 @@ async function readDocumentText(path) {
   return ext === ".json" ? jsonStrings(JSON.parse(raw)).join("\n") : raw;
 }
 
-// src/lib/claim-trace.ts
-var REQUIREMENT_HEADING = /requirement|qualification|must have|what you('| wi)ll (bring|need)/i;
-var MIN_WORD = 4;
-var WORD_OVERLAP = 0.5;
-var TERM_OVERLAP = 0.33;
-var STOPWORDS = /* @__PURE__ */ new Set(["with", "that", "this", "from", "have", "will", "your", "and", "the", "for", "are", "our", "you", "plus", "years", "strong", "deep", "experience", "knowledge", "familiarity", "excellent"]);
-var normalize = (s) => s.toLowerCase().replace(/\s+/g, " ");
-var hasNumber = (text, n) => numbersIn(text).includes(n);
-var escapeRegex2 = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-var hasPhrase = (text, phrase) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegex2(normalize(phrase)).replace(/ /g, "\\s+")}(?![\\p{L}\\p{N}])`, "u").test(normalize(text));
-var hasSkill = (text, skill) => findTerms(text).includes(skill);
-function origin(texts, test, allowJd) {
-  if (test(texts.resume)) return "resume";
-  if (test(texts.answers)) return "answers";
-  return allowJd && test(texts.jd) ? "jd" : null;
-}
-var nounClaim = (texts, p) => ({ text: p, kind: "proper-noun", tracedTo: origin(texts, (t) => hasPhrase(t, p), true) });
-function extractClaims(letterBody, texts) {
-  const text = claimableText(letterBody);
-  const names = namesWithSkillWords(text).map((p) => nounClaim(texts, p));
-  const traced = names.filter((n) => n.tracedTo !== null).map((n) => n.text);
-  const own = names.filter((n) => n.tracedTo === "resume" || n.tracedTo === "answers").map((n) => n.text);
-  const inOwnName = (term) => own.some((n) => findTerms(n).includes(term));
-  const nouns = properNounPhrasesIn(text).filter((p) => !traced.some((n) => n.includes(p))).map((p) => nounClaim(texts, p));
-  return [
-    ...numbersIn(text).map((n) => ({ text: n, kind: "number", tracedTo: origin(texts, (t) => hasNumber(t, n), false) })),
-    ...names,
-    ...nouns,
-    ...findTerms(text).filter((s) => !inOwnName(s)).map((s) => ({ text: s, kind: "skill", tracedTo: origin(texts, (t) => hasSkill(t, s), false) }))
-  ];
-}
-var significantWords = (s) => [...wordsIn(s)].filter((w) => w.length >= MIN_WORD && !STOPWORDS.has(w));
-var share = (items, inside) => items.length ? items.filter(inside).length / items.length : 0;
-function addressed(requirement, text) {
-  const terms = findTerms(requirement);
-  if (terms.length) return share(terms, (t) => hasSkill(text, t)) >= TERM_OVERLAP;
-  const words = wordsIn(text);
-  return share(significantWords(requirement), (w) => words.has(w)) >= WORD_OVERLAP;
-}
-function coverageOf(jd, letterText, sourceText) {
-  return jdBullets(jd).filter((b) => REQUIREMENT_HEADING.test(b.heading)).map((b) => ({ requirement: b.text, covered: addressed(b.text, letterText), supported: addressed(b.text, sourceText) }));
-}
+// src/lib/claim-trace-files.ts
 async function traceLetter(letterPath, options) {
-  const { body } = parseLetter(readFileSync4(letterPath, "utf8"));
-  const resume = (await Promise.all(options.sources.map(readDocumentText))).join("\n");
-  const texts = {
-    resume,
-    answers: options.answers ? readFileSync4(options.answers, "utf8") : "",
-    jd: options.jd ? readFileSync4(options.jd, "utf8") : ""
-  };
-  const claims = extractClaims(body, texts);
-  const untraced = claims.filter((c) => c.tracedTo === null);
-  const report = { ok: untraced.length === 0, claims, untraced };
-  if (options.coverage) report.coverage = coverageOf(texts.jd, claimableText(body), `${texts.resume}
-${texts.answers}`);
-  return report;
+  const sourceTexts = await Promise.all(options.sources.map(readDocumentText));
+  return traceLetterText(readFileSync4(letterPath, "utf8"), {
+    sourceTexts,
+    answers: options.answers ? readFileSync4(options.answers, "utf8") : void 0,
+    jd: options.jd ? readFileSync4(options.jd, "utf8") : void 0,
+    coverage: options.coverage
+  });
 }
 
 // src/lib/cli.ts

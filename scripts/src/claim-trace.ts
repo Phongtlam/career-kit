@@ -5,7 +5,7 @@
 //   --source takes a resume in any format, or the career profile.json.
 //   --coverage (needs --jd) lists the JD requirement bullets and whether the letter covers them.
 // Exit codes: 0 every claim traced, 1 untraced claims (read the JSON report and revise), 2 usage, 3 runtime or I/O error.
-import { traceLetter } from "./lib/claim-trace";
+import { traceLetter } from "./lib/claim-trace-files";
 import { EXIT, UsageError, isMain, parseArgs, runMain } from "./lib/cli";
 
 const USAGE = "usage: claim-trace <letter.md> --source <resume> [--source more...] [--answers interview.md] [--jd jd.md] [--coverage]";

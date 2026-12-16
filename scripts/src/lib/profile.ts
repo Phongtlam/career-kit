@@ -1,6 +1,5 @@
-// Career profile: types, loading, and validation (JSON schema + source coverage).
+// Career profile: types and validation (JSON schema + source coverage).
 // Shared module, not a CLI entry: it is bundled into each script that imports it.
-import { readFileSync } from "node:fs";
 import type { ErrorObject } from "ajv";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -206,12 +205,4 @@ export function validateProfile(profile: unknown): ValidationResult {
   const errors = schemaIssues(profile);
   if (errors.length === 0) errors.push(...sourceIssues(profile as CareerProfile));
   return { ok: errors.length === 0, errors };
-}
-
-export function loadProfile(path: string): CareerProfile {
-  try {
-    return JSON.parse(readFileSync(path, "utf8")) as CareerProfile;
-  } catch (err) {
-    throw new Error(`cannot read profile ${path}: ${(err as Error).message}`);
-  }
 }

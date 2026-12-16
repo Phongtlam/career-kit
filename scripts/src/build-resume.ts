@@ -5,7 +5,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { DATE_PATTERN, EXIT, SLUG_PATTERN, UsageError, isMain, parseArgs, runMain, today } from "./lib/cli";
-import { loadProfile, validateProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
+import { validateProfile } from "./lib/profile";
 import { getPreset, isPageFormat, PAGE_FORMATS, PRESET_NAMES, type PageFormat } from "./lib/preset";
 import { renderDocx } from "./lib/resume-docx";
 import { renderHtml } from "./lib/resume-html";

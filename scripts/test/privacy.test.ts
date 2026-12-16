@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadProfile, type CareerProfile } from "../src/lib/profile";
+import { loadProfile } from "../src/lib/profile-load";
+import { type CareerProfile } from "../src/lib/profile";
 import { SURFACES, privacyFilter, type Surface } from "../src/lib/privacy";
 
 const FIXTURE = join(__dirname, "..", "..", "fixtures", "jane-doe", "profile.json");

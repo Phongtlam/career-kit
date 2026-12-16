@@ -4,7 +4,7 @@
 import { writeFileSync } from "node:fs";
 import { EXIT, UsageError, isMain, parseArgs, runMain } from "./lib/cli";
 import { SURFACES, isSurface, privacyFilter } from "./lib/privacy";
-import { loadProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
 
 const USAGE = `usage: privacy-filter <profile.json> --surface <${SURFACES.join("|")}> [--out <file>]`;
 

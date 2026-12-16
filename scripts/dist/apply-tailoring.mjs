@@ -8130,423 +8130,8 @@ async function runMain(main2) {
   process.exitCode = await execute(() => main2(process.argv.slice(2)));
 }
 
-// src/lib/profile.ts
-var import__ = __toESM(require__(), 1);
-var import_ajv_formats = __toESM(require_dist(), 1);
+// src/lib/profile-load.ts
 import { readFileSync } from "node:fs";
-
-// ../schema/career-profile.schema.json
-var career_profile_schema_default = {
-  $schema: "https://json-schema.org/draft/2020-12/schema",
-  $id: "https://career-kit.invalid/schema/career-profile.schema.json",
-  title: "career-kit career profile",
-  description: "JSON Resume v1 plus the x-careerkit extension. Dates are YYYY, YYYY-MM or YYYY-MM-DD; an absent endDate means present.",
-  type: "object",
-  required: ["basics"],
-  properties: {
-    basics: {
-      type: "object",
-      required: ["name"],
-      properties: {
-        name: { type: "string", minLength: 1 },
-        label: { type: "string" },
-        image: { type: "string" },
-        email: { type: "string", format: "email" },
-        phone: { type: "string" },
-        url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-        summary: { type: "string" },
-        location: {
-          type: "object",
-          properties: {
-            address: { type: "string" },
-            postalCode: { type: "string" },
-            city: { type: "string" },
-            countryCode: { type: "string" },
-            region: { type: "string" }
-          }
-        },
-        profiles: {
-          type: "array",
-          items: {
-            type: "object",
-            required: ["network", "url"],
-            properties: {
-              network: { type: "string" },
-              username: { type: "string" },
-              url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" }
-            }
-          }
-        }
-      }
-    },
-    work: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name", "position", "startDate"],
-        properties: {
-          name: { type: "string", minLength: 1 },
-          position: { type: "string", minLength: 1 },
-          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-          startDate: { $ref: "#/$defs/date" },
-          endDate: { $ref: "#/$defs/date" },
-          summary: { type: "string" },
-          highlights: { type: "array", items: { type: "string", minLength: 1 } }
-        }
-      }
-    },
-    education: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["institution"],
-        properties: {
-          institution: { type: "string", minLength: 1 },
-          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-          area: { type: "string" },
-          studyType: { type: "string" },
-          startDate: { $ref: "#/$defs/date" },
-          endDate: { $ref: "#/$defs/date" },
-          score: { type: "string" }
-        }
-      }
-    },
-    skills: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name"],
-        properties: {
-          name: { type: "string", minLength: 1 },
-          level: { type: "string" },
-          keywords: { type: "array", items: { type: "string", minLength: 1 } }
-        }
-      }
-    },
-    projects: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name"],
-        properties: {
-          name: { type: "string", minLength: 1 },
-          description: { type: "string" },
-          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-          startDate: { $ref: "#/$defs/date" },
-          endDate: { $ref: "#/$defs/date" },
-          highlights: { type: "array", items: { type: "string", minLength: 1 } }
-        }
-      }
-    },
-    certificates: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name"],
-        properties: {
-          name: { type: "string" },
-          date: { $ref: "#/$defs/date" },
-          issuer: { type: "string" },
-          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" }
-        }
-      }
-    },
-    publications: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name"],
-        properties: {
-          name: { type: "string" },
-          publisher: { type: "string" },
-          releaseDate: { $ref: "#/$defs/date" },
-          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-          summary: { type: "string" }
-        }
-      }
-    },
-    awards: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["title"],
-        properties: {
-          title: { type: "string" },
-          date: { $ref: "#/$defs/date" },
-          awarder: { type: "string" },
-          summary: { type: "string" }
-        }
-      }
-    },
-    languages: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["language"],
-        properties: {
-          language: { type: "string" },
-          fluency: { type: "string" }
-        }
-      }
-    },
-    interests: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name"],
-        properties: {
-          name: { type: "string" },
-          keywords: { type: "array", items: { type: "string" } }
-        }
-      }
-    },
-    references: {
-      type: "array",
-      items: {
-        type: "object",
-        required: ["name"],
-        properties: {
-          name: { type: "string" },
-          reference: { type: "string" }
-        }
-      }
-    },
-    "x-careerkit": { $ref: "#/$defs/careerkit" }
-  },
-  $defs: {
-    date: {
-      description: "YYYY, YYYY-MM or YYYY-MM-DD",
-      type: "string",
-      pattern: "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$"
-    },
-    careerkit: {
-      type: "object",
-      required: ["version"],
-      additionalProperties: false,
-      properties: {
-        version: { const: "1" },
-        sources: {
-          description: "Map of fact path (JSON pointer such as /work/0/highlights/2) to where the fact came from. A pointer also covers every fact beneath it.",
-          type: "object",
-          propertyNames: { pattern: "^(/[^/]*)*$" },
-          additionalProperties: {
-            type: "object",
-            required: ["source", "ref"],
-            additionalProperties: false,
-            properties: {
-              source: { enum: ["resume", "repo", "site", "interview"] },
-              ref: { type: "string", minLength: 1 }
-            }
-          }
-        },
-        work: {
-          description: "Parallel to work[]: extra labels per role.",
-          type: "array",
-          items: {
-            type: "object",
-            additionalProperties: false,
-            properties: {
-              domain: { type: "string" },
-              highlightsPair: {
-                type: "array",
-                items: { type: "string" },
-                minItems: 2,
-                maxItems: 2
-              }
-            }
-          }
-        },
-        privacy: {
-          description: "Where each contact field may appear. Missing flags use defaults: phone and address are resume-only; email and location show everywhere.",
-          type: "object",
-          additionalProperties: false,
-          properties: {
-            phone: { $ref: "#/$defs/privacyFlags" },
-            email: { $ref: "#/$defs/privacyFlags" },
-            address: { $ref: "#/$defs/privacyFlags" },
-            location: { $ref: "#/$defs/privacyFlags" }
-          }
-        },
-        targetRoles: { type: "array", items: { type: "string" } },
-        resume: {
-          description: 'Resume defaults: optional sections (only "projects" is optional; it renders after Experience) and the preset to use when --preset is not given.',
-          type: "object",
-          additionalProperties: false,
-          properties: {
-            sections: { type: "array", items: { enum: ["projects"] } },
-            preset: { type: "string" }
-          }
-        },
-        site: {
-          type: "object",
-          additionalProperties: false,
-          properties: {
-            url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-            audience: { type: "string" },
-            updated: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "YYYY-MM-DD the site content last changed; drives sitemap lastmod. Defaults to the latest date in the profile." },
-            theme: { enum: ["professional", "playful", "product", "fallback"] },
-            sections: { type: "array", items: { type: "string" }, description: "Reserved: recorded from the profile interview but not read by any theme or script yet." },
-            modules: {
-              type: "object",
-              additionalProperties: false,
-              properties: {
-                timeline: { type: "boolean" },
-                map: {
-                  oneOf: [
-                    { type: "boolean" },
-                    {
-                      type: "object",
-                      additionalProperties: false,
-                      properties: {
-                        places: {
-                          type: "array",
-                          items: {
-                            type: "object",
-                            required: ["name", "lat", "lng"],
-                            additionalProperties: false,
-                            properties: {
-                              name: { type: "string" },
-                              lat: { type: "number", minimum: -90, maximum: 90 },
-                              lng: { type: "number", minimum: -180, maximum: 180 }
-                            }
-                          }
-                        },
-                        style: { type: "string", pattern: "^(https://|/[^/])", description: "MapLibre style URL (https, or a path on the site). When set, the interactive map loads once the section scrolls into view; omit it to keep the static SVG map and make no third-party request." },
-                        hosts: {
-                          type: "array",
-                          items: { type: "string", pattern: "^https://[^/\\s;*]+$" },
-                          description: "Extra https origins (tiles, glyphs, sprites) the interactive map may contact; added to the site's Content-Security-Policy."
-                        }
-                      }
-                    }
-                  ]
-                },
-                feedImport: {
-                  oneOf: [
-                    { type: "boolean" },
-                    {
-                      type: "object",
-                      additionalProperties: false,
-                      properties: { url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" } }
-                    }
-                  ]
-                },
-                scheduling: {
-                  oneOf: [
-                    { type: "boolean" },
-                    {
-                      type: "object",
-                      additionalProperties: false,
-                      properties: { url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" } }
-                    }
-                  ]
-                }
-              }
-            },
-            aiCrawlers: { enum: ["allow", "block-training"], default: "allow" },
-            twitter: { type: "string" }
-          }
-        },
-        writing: {
-          type: "array",
-          items: {
-            type: "object",
-            required: ["title", "url"],
-            additionalProperties: false,
-            properties: {
-              title: { type: "string" },
-              url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
-              date: { $ref: "#/$defs/date" },
-              description: { type: "string" }
-            }
-          }
-        }
-      }
-    },
-    privacyFlags: {
-      type: "object",
-      additionalProperties: false,
-      properties: {
-        resume: { type: "boolean" },
-        site: { type: "boolean" },
-        resumeJson: { type: "boolean" },
-        pdf: { type: "boolean" }
-      }
-    }
-  }
-};
-
-// src/lib/pointer.ts
-var escapeSegment = (s) => s.replace(/~/g, "~0").replace(/\//g, "~1");
-var unescapeSegment = (s) => s.replace(/~1/g, "/").replace(/~0/g, "~");
-function toPointer(segments) {
-  return segments.map((s) => `/${escapeSegment(s)}`).join("");
-}
-function parsePointer(pointer) {
-  return pointer === "" ? [] : pointer.slice(1).split("/").map(unescapeSegment);
-}
-function resolvePointer(root, pointer) {
-  let node = root;
-  for (const seg of parsePointer(pointer)) {
-    if (node === null || typeof node !== "object") return void 0;
-    node = node[seg];
-  }
-  return node;
-}
-function isCovered(pointer, sources) {
-  return Object.keys(sources).some((key) => pointer === key || pointer.startsWith(`${key}/`));
-}
-
-// src/lib/profile.ts
-var WORK_FIELDS = ["name", "position", "startDate", "endDate", "summary"];
-function stringLeaves(node, segments) {
-  if (typeof node === "string") return [toPointer(segments)];
-  if (node === null || typeof node !== "object") return [];
-  return Object.entries(node).flatMap(([key, child]) => stringLeaves(child, [...segments, key]));
-}
-function workPointers(work) {
-  return work.flatMap((entry, i) => [
-    ...WORK_FIELDS.filter((f) => typeof entry[f] === "string").map((f) => toPointer(["work", String(i), f])),
-    ...stringLeaves(entry.highlights, ["work", String(i), "highlights"])
-  ]);
-}
-function skillPointers(skills) {
-  return skills.flatMap((group, i) => stringLeaves(group.keywords, ["skills", String(i), "keywords"]));
-}
-function factPointers(profile) {
-  return [
-    ...profile.basics?.summary === void 0 ? [] : ["/basics/summary"],
-    ...workPointers(profile.work ?? []),
-    ...stringLeaves(profile.education, ["education"]),
-    ...skillPointers(profile.skills ?? []),
-    ...stringLeaves(profile.projects, ["projects"])
-  ];
-}
-var ajv = new import__.default({ allErrors: true, strict: false, verbose: true });
-(0, import_ajv_formats.default)(ajv);
-var validateSchema = ajv.compile(career_profile_schema_default);
-function readableMessage(e) {
-  const hint = e.keyword === "pattern" ? e.parentSchema?.description : void 0;
-  return hint ? `must be ${hint}` : e.message ?? "is invalid";
-}
-function schemaIssues(profile) {
-  if (validateSchema(profile)) return [];
-  return (validateSchema.errors ?? []).map((e) => ({
-    pointer: e.instancePath,
-    message: readableMessage(e)
-  }));
-}
-function sourceIssues(profile) {
-  const sources = profile["x-careerkit"]?.sources ?? {};
-  const dangling = Object.keys(sources).filter((key) => resolvePointer(profile, key) === void 0).map((pointer) => ({ pointer, message: "source points at a fact that does not exist" }));
-  const missing = factPointers(profile).filter((pointer) => !isCovered(pointer, sources)).map((pointer) => ({ pointer, message: "fact has no source in x-careerkit.sources" }));
-  return [...dangling, ...missing];
-}
-function validateProfile(profile) {
-  const errors = schemaIssues(profile);
-  if (errors.length === 0) errors.push(...sourceIssues(profile));
-  return { ok: errors.length === 0, errors };
-}
 function loadProfile(path) {
   try {
     return JSON.parse(readFileSync(path, "utf8"));
@@ -10276,6 +9861,423 @@ function newClaims(rewrite, sources) {
     newTerms: unique(unknown.filter((t) => !looksLikeName(t) && !isCommonWord(t.lower)).map((t) => t.text)),
     skills: findTerms(rewrite).filter((t) => !knownSkills.has(t))
   };
+}
+
+// src/lib/pointer.ts
+var escapeSegment = (s) => s.replace(/~/g, "~0").replace(/\//g, "~1");
+var unescapeSegment = (s) => s.replace(/~1/g, "/").replace(/~0/g, "~");
+function toPointer(segments) {
+  return segments.map((s) => `/${escapeSegment(s)}`).join("");
+}
+function parsePointer(pointer) {
+  return pointer === "" ? [] : pointer.slice(1).split("/").map(unescapeSegment);
+}
+function resolvePointer(root, pointer) {
+  let node = root;
+  for (const seg of parsePointer(pointer)) {
+    if (node === null || typeof node !== "object") return void 0;
+    node = node[seg];
+  }
+  return node;
+}
+function isCovered(pointer, sources) {
+  return Object.keys(sources).some((key) => pointer === key || pointer.startsWith(`${key}/`));
+}
+
+// src/lib/profile.ts
+var import__ = __toESM(require__(), 1);
+var import_ajv_formats = __toESM(require_dist(), 1);
+
+// ../schema/career-profile.schema.json
+var career_profile_schema_default = {
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  $id: "https://career-kit.invalid/schema/career-profile.schema.json",
+  title: "career-kit career profile",
+  description: "JSON Resume v1 plus the x-careerkit extension. Dates are YYYY, YYYY-MM or YYYY-MM-DD; an absent endDate means present.",
+  type: "object",
+  required: ["basics"],
+  properties: {
+    basics: {
+      type: "object",
+      required: ["name"],
+      properties: {
+        name: { type: "string", minLength: 1 },
+        label: { type: "string" },
+        image: { type: "string" },
+        email: { type: "string", format: "email" },
+        phone: { type: "string" },
+        url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+        summary: { type: "string" },
+        location: {
+          type: "object",
+          properties: {
+            address: { type: "string" },
+            postalCode: { type: "string" },
+            city: { type: "string" },
+            countryCode: { type: "string" },
+            region: { type: "string" }
+          }
+        },
+        profiles: {
+          type: "array",
+          items: {
+            type: "object",
+            required: ["network", "url"],
+            properties: {
+              network: { type: "string" },
+              username: { type: "string" },
+              url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" }
+            }
+          }
+        }
+      }
+    },
+    work: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name", "position", "startDate"],
+        properties: {
+          name: { type: "string", minLength: 1 },
+          position: { type: "string", minLength: 1 },
+          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+          startDate: { $ref: "#/$defs/date" },
+          endDate: { $ref: "#/$defs/date" },
+          summary: { type: "string" },
+          highlights: { type: "array", items: { type: "string", minLength: 1 } }
+        }
+      }
+    },
+    education: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["institution"],
+        properties: {
+          institution: { type: "string", minLength: 1 },
+          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+          area: { type: "string" },
+          studyType: { type: "string" },
+          startDate: { $ref: "#/$defs/date" },
+          endDate: { $ref: "#/$defs/date" },
+          score: { type: "string" }
+        }
+      }
+    },
+    skills: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string", minLength: 1 },
+          level: { type: "string" },
+          keywords: { type: "array", items: { type: "string", minLength: 1 } }
+        }
+      }
+    },
+    projects: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string", minLength: 1 },
+          description: { type: "string" },
+          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+          startDate: { $ref: "#/$defs/date" },
+          endDate: { $ref: "#/$defs/date" },
+          highlights: { type: "array", items: { type: "string", minLength: 1 } }
+        }
+      }
+    },
+    certificates: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string" },
+          date: { $ref: "#/$defs/date" },
+          issuer: { type: "string" },
+          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" }
+        }
+      }
+    },
+    publications: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string" },
+          publisher: { type: "string" },
+          releaseDate: { $ref: "#/$defs/date" },
+          url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+          summary: { type: "string" }
+        }
+      }
+    },
+    awards: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["title"],
+        properties: {
+          title: { type: "string" },
+          date: { $ref: "#/$defs/date" },
+          awarder: { type: "string" },
+          summary: { type: "string" }
+        }
+      }
+    },
+    languages: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["language"],
+        properties: {
+          language: { type: "string" },
+          fluency: { type: "string" }
+        }
+      }
+    },
+    interests: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string" },
+          keywords: { type: "array", items: { type: "string" } }
+        }
+      }
+    },
+    references: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string" },
+          reference: { type: "string" }
+        }
+      }
+    },
+    "x-careerkit": { $ref: "#/$defs/careerkit" }
+  },
+  $defs: {
+    date: {
+      description: "YYYY, YYYY-MM or YYYY-MM-DD",
+      type: "string",
+      pattern: "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$"
+    },
+    careerkit: {
+      type: "object",
+      required: ["version"],
+      additionalProperties: false,
+      properties: {
+        version: { const: "1" },
+        sources: {
+          description: "Map of fact path (JSON pointer such as /work/0/highlights/2) to where the fact came from. A pointer also covers every fact beneath it.",
+          type: "object",
+          propertyNames: { pattern: "^(/[^/]*)*$" },
+          additionalProperties: {
+            type: "object",
+            required: ["source", "ref"],
+            additionalProperties: false,
+            properties: {
+              source: { enum: ["resume", "repo", "site", "interview"] },
+              ref: { type: "string", minLength: 1 }
+            }
+          }
+        },
+        work: {
+          description: "Parallel to work[]: extra labels per role.",
+          type: "array",
+          items: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              domain: { type: "string" },
+              highlightsPair: {
+                type: "array",
+                items: { type: "string" },
+                minItems: 2,
+                maxItems: 2
+              }
+            }
+          }
+        },
+        privacy: {
+          description: "Where each contact field may appear. Missing flags use defaults: phone and address are resume-only; email and location show everywhere.",
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            phone: { $ref: "#/$defs/privacyFlags" },
+            email: { $ref: "#/$defs/privacyFlags" },
+            address: { $ref: "#/$defs/privacyFlags" },
+            location: { $ref: "#/$defs/privacyFlags" }
+          }
+        },
+        targetRoles: { type: "array", items: { type: "string" } },
+        resume: {
+          description: 'Resume defaults: optional sections (only "projects" is optional; it renders after Experience) and the preset to use when --preset is not given.',
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            sections: { type: "array", items: { enum: ["projects"] } },
+            preset: { type: "string" }
+          }
+        },
+        site: {
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+            audience: { type: "string" },
+            updated: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "YYYY-MM-DD the site content last changed; drives sitemap lastmod. Defaults to the latest date in the profile." },
+            theme: { enum: ["professional", "playful", "product", "fallback"] },
+            sections: { type: "array", items: { type: "string" }, description: "Reserved: recorded from the profile interview but not read by any theme or script yet." },
+            modules: {
+              type: "object",
+              additionalProperties: false,
+              properties: {
+                timeline: { type: "boolean" },
+                map: {
+                  oneOf: [
+                    { type: "boolean" },
+                    {
+                      type: "object",
+                      additionalProperties: false,
+                      properties: {
+                        places: {
+                          type: "array",
+                          items: {
+                            type: "object",
+                            required: ["name", "lat", "lng"],
+                            additionalProperties: false,
+                            properties: {
+                              name: { type: "string" },
+                              lat: { type: "number", minimum: -90, maximum: 90 },
+                              lng: { type: "number", minimum: -180, maximum: 180 }
+                            }
+                          }
+                        },
+                        style: { type: "string", pattern: "^(https://|/[^/])", description: "MapLibre style URL (https, or a path on the site). When set, the interactive map loads once the section scrolls into view; omit it to keep the static SVG map and make no third-party request." },
+                        hosts: {
+                          type: "array",
+                          items: { type: "string", pattern: "^https://[^/\\s;*]+$" },
+                          description: "Extra https origins (tiles, glyphs, sprites) the interactive map may contact; added to the site's Content-Security-Policy."
+                        }
+                      }
+                    }
+                  ]
+                },
+                feedImport: {
+                  oneOf: [
+                    { type: "boolean" },
+                    {
+                      type: "object",
+                      additionalProperties: false,
+                      properties: { url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" } }
+                    }
+                  ]
+                },
+                scheduling: {
+                  oneOf: [
+                    { type: "boolean" },
+                    {
+                      type: "object",
+                      additionalProperties: false,
+                      properties: { url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" } }
+                    }
+                  ]
+                }
+              }
+            },
+            aiCrawlers: { enum: ["allow", "block-training"], default: "allow" },
+            twitter: { type: "string" }
+          }
+        },
+        writing: {
+          type: "array",
+          items: {
+            type: "object",
+            required: ["title", "url"],
+            additionalProperties: false,
+            properties: {
+              title: { type: "string" },
+              url: { type: "string", format: "uri", pattern: "^(https?://|mailto:)" },
+              date: { $ref: "#/$defs/date" },
+              description: { type: "string" }
+            }
+          }
+        }
+      }
+    },
+    privacyFlags: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        resume: { type: "boolean" },
+        site: { type: "boolean" },
+        resumeJson: { type: "boolean" },
+        pdf: { type: "boolean" }
+      }
+    }
+  }
+};
+
+// src/lib/profile.ts
+var WORK_FIELDS = ["name", "position", "startDate", "endDate", "summary"];
+function stringLeaves(node, segments) {
+  if (typeof node === "string") return [toPointer(segments)];
+  if (node === null || typeof node !== "object") return [];
+  return Object.entries(node).flatMap(([key, child]) => stringLeaves(child, [...segments, key]));
+}
+function workPointers(work) {
+  return work.flatMap((entry, i) => [
+    ...WORK_FIELDS.filter((f) => typeof entry[f] === "string").map((f) => toPointer(["work", String(i), f])),
+    ...stringLeaves(entry.highlights, ["work", String(i), "highlights"])
+  ]);
+}
+function skillPointers(skills) {
+  return skills.flatMap((group, i) => stringLeaves(group.keywords, ["skills", String(i), "keywords"]));
+}
+function factPointers(profile) {
+  return [
+    ...profile.basics?.summary === void 0 ? [] : ["/basics/summary"],
+    ...workPointers(profile.work ?? []),
+    ...stringLeaves(profile.education, ["education"]),
+    ...skillPointers(profile.skills ?? []),
+    ...stringLeaves(profile.projects, ["projects"])
+  ];
+}
+var ajv = new import__.default({ allErrors: true, strict: false, verbose: true });
+(0, import_ajv_formats.default)(ajv);
+var validateSchema = ajv.compile(career_profile_schema_default);
+function readableMessage(e) {
+  const hint = e.keyword === "pattern" ? e.parentSchema?.description : void 0;
+  return hint ? `must be ${hint}` : e.message ?? "is invalid";
+}
+function schemaIssues(profile) {
+  if (validateSchema(profile)) return [];
+  return (validateSchema.errors ?? []).map((e) => ({
+    pointer: e.instancePath,
+    message: readableMessage(e)
+  }));
+}
+function sourceIssues(profile) {
+  const sources = profile["x-careerkit"]?.sources ?? {};
+  const dangling = Object.keys(sources).filter((key) => resolvePointer(profile, key) === void 0).map((pointer) => ({ pointer, message: "source points at a fact that does not exist" }));
+  const missing = factPointers(profile).filter((pointer) => !isCovered(pointer, sources)).map((pointer) => ({ pointer, message: "fact has no source in x-careerkit.sources" }));
+  return [...dangling, ...missing];
+}
+function validateProfile(profile) {
+  const errors = schemaIssues(profile);
+  if (errors.length === 0) errors.push(...sourceIssues(profile));
+  return { ok: errors.length === 0, errors };
 }
 
 // src/lib/resume-model.ts

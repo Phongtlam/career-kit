@@ -6,7 +6,7 @@ import JSZip from "jszip";
 import mammoth from "mammoth";
 import { describe, expect, it } from "vitest";
 import { buildLetter } from "../src/build-letter";
-import { traceLetter } from "../src/lib/claim-trace";
+import { traceLetter } from "../src/lib/claim-trace-files";
 import { parseLetter } from "../src/lib/letter";
 
 const ROOT = join(__dirname, "..", "..");

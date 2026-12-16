@@ -8125,10 +8125,19 @@ async function runMain(main2) {
   process.exitCode = await execute(() => main2(process.argv.slice(2)));
 }
 
+// src/lib/profile-load.ts
+import { readFileSync } from "node:fs";
+function loadProfile(path) {
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch (err) {
+    throw new Error(`cannot read profile ${path}: ${err.message}`);
+  }
+}
+
 // src/lib/profile.ts
 var import__ = __toESM(require__(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
-import { readFileSync } from "node:fs";
 
 // ../schema/career-profile.schema.json
 var career_profile_schema_default = {
@@ -8541,13 +8550,6 @@ function validateProfile(profile) {
   const errors = schemaIssues(profile);
   if (errors.length === 0) errors.push(...sourceIssues(profile));
   return { ok: errors.length === 0, errors };
-}
-function loadProfile(path) {
-  try {
-    return JSON.parse(readFileSync(path, "utf8"));
-  } catch (err) {
-    throw new Error(`cannot read profile ${path}: ${err.message}`);
-  }
 }
 
 // src/validate-profile.ts

@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { EXIT, SLUG_PATTERN, UsageError, isMain, parseArgs, runMain } from "./lib/cli";
-import { loadProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
 import { applyTailoring, type TailoringInput } from "./lib/tailoring";
 
 const DEFAULT_OUT = join("career", "out");

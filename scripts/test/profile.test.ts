@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isCovered, parsePointer, resolvePointer, toPointer } from "../src/lib/pointer";
-import { factPointers, loadProfile, validateProfile, type CareerProfile } from "../src/lib/profile";
+import { loadProfile } from "../src/lib/profile-load";
+import { factPointers, validateProfile, type CareerProfile } from "../src/lib/profile";
 import { execute } from "../src/lib/cli";
 import { main } from "../src/validate-profile";
 

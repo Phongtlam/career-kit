@@ -9,7 +9,7 @@ import { EXIT, isMain, parseArgs, runMain, today } from "./lib/cli";
 import { formatLetterDate, modelFromBody, renderLetterDocx, type LetterModel } from "./lib/letter-docx";
 import { parseLetter, type LetterMeta } from "./lib/letter";
 import { privacyFilter } from "./lib/privacy";
-import { loadProfile } from "./lib/profile";
+import { loadProfile } from "./lib/profile-load";
 
 const USAGE = "usage: build-letter <letter.md> [--from-profile profile.json] [--out dir] [--date YYYY-MM-DD]";
 

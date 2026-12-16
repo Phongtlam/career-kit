@@ -11,7 +11,8 @@ import { readJsonFile, readResumeFile } from "../src/lib/drift-sources";
 import { MAX_PDF_PAGES, extractPdfBuffer } from "../src/lib/pdf-text";
 import { readDocumentText } from "../src/lib/read-text";
 import { MAX_INPUT_BYTES } from "../src/lib/zip-guard";
-import { loadProfile, type CareerProfile } from "../src/lib/profile";
+import { loadProfile } from "../src/lib/profile-load";
+import { type CareerProfile } from "../src/lib/profile";
 
 const FIXTURES = join(__dirname, "..", "..", "fixtures", "jane-doe");
 const jane = (): CareerProfile => loadProfile(join(FIXTURES, "profile.json"));
