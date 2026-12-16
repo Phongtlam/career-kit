@@ -3,6 +3,7 @@
 // Data files outside scripts/ (templates/, references/, schema/) are imported as JSON and bundled in at build time.
 // Usage: node build.mjs [--out <dir>]   (default: scripts/dist)
 import { build } from "esbuild";
+import { writeValidator } from "./gen-validator.mjs";
 import { readdirSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ const BANNER = [
   "const require = __createRequire(import.meta.url);",
 ].join("\n");
 
+writeValidator();
 rmSync(outDir, { recursive: true, force: true });
 await build({
   absWorkingDir: root,

@@ -1,9 +1,6 @@
 // Career profile: types and validation (JSON schema + source coverage).
 // Shared module, not a CLI entry: it is bundled into each script that imports it.
-import type { ErrorObject } from "ajv";
-import Ajv2020 from "ajv/dist/2020.js";
-import addFormats from "ajv-formats";
-import schema from "../../../schema/career-profile.schema.json";
+import validateSchema, { type SchemaError } from "./generated/profile-validator.js";
 import type { ModuleSettings } from "../../../templates/site-core/modules/options";
 import { isCovered, resolvePointer, toPointer } from "./pointer";
 
@@ -171,13 +168,11 @@ export function factPointers(profile: CareerProfile): string[] {
 
 // ---- Validation ----
 
-const ajv = new Ajv2020({ allErrors: true, strict: false, verbose: true });
-addFormats(ajv);
-const validateSchema = ajv.compile(schema);
+// The schema is precompiled at build time (scripts/gen-validator.mjs, ajv standalone) so nothing is compiled with new Function at run time.
 
 // A pattern error is unreadable on its own; the schema's description says what is expected.
-function readableMessage(e: ErrorObject): string {
-  const hint = e.keyword === "pattern" ? (e.parentSchema as { description?: string })?.description : undefined;
+function readableMessage(e: SchemaError): string {
+  const hint = e.keyword === "pattern" ? e.parentSchema?.description : undefined;
   return hint ? `must be ${hint}` : (e.message ?? "is invalid");
 }
 

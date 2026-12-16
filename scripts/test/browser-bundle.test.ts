@@ -36,6 +36,29 @@ describe("browser bundle", () => {
     expect(code).not.toMatch(builtinImport);
   });
 
+  it("contains no new Function or eval, so it is safe under an extension CSP", async () => {
+    const { code } = await bundle("esm");
+    // jszip's setImmediate shim compiles a callback only when it is passed as a string, which it never is (the guard is `"function" != typeof cb`); any other use fails this test.
+    const withoutJszipShim = code.replace(/new Function\(\s*"" \+ \w+\s*\)/g, "");
+    expect(withoutJszipShim).not.toMatch(/\bnew\s+Function\s*\(/);
+    expect(code).not.toMatch(/(?<![\w$.])eval\s*\(/);
+  });
+
+  it("validates a profile with code generation from strings disabled", async () => {
+    const { code } = await bundle("iife");
+    const context = createContext({ structuredClone, TextEncoder, TextDecoder, URL, URLSearchParams, setTimeout, clearTimeout, queueMicrotask, console }, { codeGeneration: { strings: false, wasm: false } });
+    context.self = context;
+    runInContext(`${code}; globalThis.CareerKit = CareerKit;`, context);
+    expect(() => runInContext("new Function('return 1')", context)).toThrow();
+    context.jane = jane;
+    context.bad = { ...jane, basics: { ...jane.basics, email: "nope" } };
+    const run = (src: string): unknown => runInContext(`JSON.stringify(${src})`, context);
+    expect(JSON.parse(run("CareerKit.validateProfile(jane)") as string)).toEqual({ ok: true, errors: [] });
+    const bad = JSON.parse(run("CareerKit.validateProfile(bad)") as string);
+    expect(bad.ok).toBe(false);
+    expect(bad.errors[0].pointer).toBe("/basics/email");
+  });
+
   it("runs with no process, require or Buffer", async () => {
     const { code } = await bundle("iife");
     const context = createContext({ structuredClone, TextEncoder, TextDecoder, URL, URLSearchParams, setTimeout, clearTimeout, queueMicrotask, console });
